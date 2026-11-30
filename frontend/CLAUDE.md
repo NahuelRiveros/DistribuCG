@@ -53,3 +53,9 @@ Cubrir carga, error, vacío, teclado y anchos de 320, 390 y 1440 px.
 `src/core/api/api_url.js` valida la URL durante el build y al crear el cliente HTTP;
 rechaza el dominio del proyecto anterior. Revisar las variables de Vercel,
 que tienen prioridad sobre el respaldo. No asumir mismo origen.
+
+## Skill frontend-design
+
+El skill frontend-design ya existía en `frontend/.agents/skills/frontend-design/`.
+Su copia en `.claude/skills/` permite invocarlo desde Claude en la raíz; conservar la licencia
+y mantener ambas copias iguales si se actualiza ese skill.
