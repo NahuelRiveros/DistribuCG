@@ -27,6 +27,18 @@ ver `playwright.config.js`. No requiere el backend ni una base de datos.
 - `src/core/auth/auth_context.jsx` maneja sesión; `controls/acceso/protected_route.jsx`
   controla acceso visual. El backend debe verificar los permisos por separado.
 
+## Convenciones de React
+
+- Controles genéricos en `src/core/controls/`; pantallas y lógica del rubro en `src/modules/`. Antes de crear
+  una pieza, buscarla en la ficha del kit: `../docs/specs/core/componentes.md`.
+- APIs con `src/core/api/http.js` y TanStack Query; mantener el adapter de persistencia del carrito, sin
+  reemplazarlo por consultas independientes.
+- Hooks antes de los returns condicionales. Cubrir carga, error recuperable, vacío y envío pendiente; labels,
+  teclado y tamaños móviles.
+- Reutilizar los tokens del tema y la marca; aplicar un skill no cambia la identidad.
+- Un solo test de navegador: `npm --prefix frontend run test:e2e -- --project=desktop -g "texto del test"`
+  (proyectos: `desktop`, `mobile`, `small-mobile`).
+
 ## Configuración y diseño
 
 Los archivos `../proyecto/client_config.js`, `../proyecto/gate_config.js` y

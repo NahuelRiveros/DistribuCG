@@ -16,8 +16,9 @@ Priorizar:
 3. Permisos por acción y por dueño del recurso; SQL con `replacements` (nunca datos pegados al texto);
    campos permitidos y datos sensibles en las respuestas.
 4. N+1, listados sin páginas y consultas periódicas nuevas (la base cobra mientras está despierta).
-5. Capas: rutas con `validar` y `requirePermiso`; controllers con `datos`/`hecho`, sin try/catch; services
-   con `ErrorApp` y las consultas de services/common/consultas.js en vez de repetirlas.
+5. Capas: rutas con `validar` y `requirePermiso`; controllers nuevos o tocados con `datos`/`hecho`, sin try/catch
+   (SRV-01: un try/catch en el controller esconde el error del panel); los viejos sin tocar no son hallazgo.
+   Services con `ErrorApp` y las consultas de services/common/consultas.js en vez de repetirlas.
 6. Web: piezas del kit en vez de copias, colores solo del tema (tests/core_kit.test.mjs), los tres estados
    (cargando, error con reintentar, vacío), formularios con `Formulario`, y celular (320 px, tocables de 44 px).
 7. Pruebas: node:test, PostgreSQL en schema temporal y Playwright con API simulada. Un mock de navegador no es

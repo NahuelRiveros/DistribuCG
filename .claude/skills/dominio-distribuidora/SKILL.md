@@ -6,7 +6,7 @@ description: Aplica las reglas de catálogo, presentaciones, carrito, notas de p
 # Dominio de distribuidora
 
 Leer docs/distribuidora-pedidos.md, client_config.js, order_config.js y los servicios afectados.
-Estos son los contratos del negocio; no trasladar reglas de membresías o kiosco del gimnasio.
+Estos son los contratos del negocio.
 
 - Catálogo público según clientConfig; productos con presentaciones/variedades.
   Verificar precios, IVA, disponibilidad y cantidades en servidor, sin confiar en el total del cliente.

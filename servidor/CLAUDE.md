@@ -12,10 +12,35 @@ Complementa `../CLAUDE.md` (se lee junto con la raíz).
 | Respaldo del catálogo: planilla y todas las fotos a una carpeta (solo lee la base de producción; restaurar fotos con `imagenes:subir -- "<carpeta>/fotos" --todas`) | `npm --prefix servidor run catalogo:respaldo -- "<carpeta>"` (lo corre el usuario; lee `.env.produccion`). La planilla sola: Artículos › "Descargar respaldo" |
 | Revisar los `.env` (solo nombres, sin valores) | `npm --prefix servidor run env:verificar` (lo corre el usuario; lee sus `.env.local` y `.env.produccion`) |
 
+## Convenciones del servidor
+
+Ficha: `../docs/specs/core/servidor.md`.
+- Las rutas autorizan y validan (`validar`, `requirePermiso(...)`), los controllers adaptan HTTP y los services
+  contienen el negocio y el SQL. Contrato de respuesta: `{ ok, data, mensaje, codigo, ... }`.
+- Controllers con `datos(...)`/`hecho(...)` (`src/core/controllers/common/responder.js`), sin try/catch (SRV-01):
+  así todo error inesperado llega al manejador central (`src/core/app.js`), que lo anota para verlo en el panel.
+  Un try/catch en el controller lo esconde. Los errores esperados se lanzan desde el service con `ErrorApp`. Los
+  controllers viejos del rubro todavía tienen try/catch: se pasan a `datos`/`hecho` al tocarlos por otro
+  cambio, comprobando que el cliente siga recibiendo el mismo estado y mensaje.
+- try/catch sí en un service, cuando hay algo concreto que hacer con el error (traducirlo a `ErrorApp`,
+  deshacer, reintentar).
+- Validar body, query y params con las utilidades reales; no inventar `req.datos` ni middlewares. Allowlists de
+  campos y SQL con `replacements`; nunca interpolar entradas del usuario.
+- Dinero, envío, fusión del carrito y operaciones concurrentes: conservar transacciones, locks y claves de
+  idempotencia (`src/core/services/common/` y sus tests).
+- Autorización en el servidor, incluyendo el dueño del recurso y el módulo habilitado. Las rutas del personal
+  usan `requirePermiso(...)` (alcanza con uno) y la interfaz `permisos`/`cumpleAcceso`; no asumir privilegios por
+  nombre de rol. `requireRole` queda para `super_admin` y módulos apagados. Un permiso nuevo va en
+  `core/permisos_config.js` (core) o `proyecto/permisos_rubros.js` (rubro); lo sincroniza el arranque.
+- La base cobra mientras está despierta: evitar N+1, listas sin páginas y polling nuevo sin necesidad. El polling
+  de pedidos es comportamiento actual: evaluar su necesidad antes de cambiarlo.
+- Un solo test: `node --test --test-name-pattern="carrito" servidor/tests/ux_rules.test.mjs` (desde la raíz).
+
 ## Base de datos y pruebas
 
+- Un cambio de esquema o modelos requiere una petición que lo incluya o una decisión explícita.
   Si hace falta pero está fuera del alcance, explicar el cambio concreto y continuar lo independiente.
-- No agregar sincronizaciones automáticas ni importar las bases/esquemas del gimnasio.
+- No agregar sincronizaciones automáticas ni importar bases o esquemas de otros proyectos.
   La conexión actual está en `database/sequelize.js`; la URL sale de `BD_URL` (Supabase).
   Esquemas: `dcdist` en producción (`deploymentConfig.esquemaProduccion`; antes `gc_dist`) y `gc_dist_test` (predeterminado) para pruebas en el PostgreSQL local; solo minúsculas.
 - `servidor/tests/ux_rules.test.mjs` prueba reglas sin conexión a la base.

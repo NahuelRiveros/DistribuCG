@@ -12,6 +12,7 @@ const descripcion = (texto) => texto.match(/^description: (.*)$/m)?.[1] ?? "";
 
 test("TOK-01: el CLAUDE.md de la plantilla y los skills del core se mantienen cortos", () => {
   assert.ok(statSync(path.join(raiz, "plantilla_proyecto/CLAUDE.md")).size <= 4096, "CLAUDE.md de la plantilla: hasta 4 KB");
+  assert.ok(statSync(path.join(raiz, "CLAUDE.md")).size <= 6144, "CLAUDE.md del proyecto: hasta 6 KB (el detalle va a la carpeta o a la spec)");
   const skills = readdirSync(path.join(raiz, ".claude/skills")).filter((s) => existsSync(path.join(raiz, ".claude/skills", s, "SKILL.md")));
   for (const skill of skills) {
     const texto = leer(`.claude/skills/${skill}/SKILL.md`);

@@ -1,171 +1,93 @@
-# CLAUDE.md
+# DistribuCG
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guía para Claude Code. Las instrucciones explícitas del usuario tienen prioridad; no volver a pedir una
+autorización ya otorgada. El detalle está en `frontend/CLAUDE.md`, `servidor/CLAUDE.md` y los `CLAUDE.md` del
+rubro (se leen al trabajar en esa carpeta).
 
-## DistribuCG
+## Proyecto
 
-Guía de trabajo para Claude Code en este repositorio. Adaptada de `../dynamic-gym`
-a la estructura y los comandos reales de DistribuCG. Las instrucciones explícitas
-del usuario tienen prioridad; no volver a pedir una autorización ya otorgada.
+Distribuidora con catálogo, presentaciones, carrito invitado y de cuenta, notas de pedido, cobros manuales e
+importación de productos. Es solo distribuidora: el bootstrap borra en cada arranque las tablas de los rubros
+retirados (`servidor/src/proyecto/tablas_retiradas.js`); no volver a agregar código de esos rubros.
 
-## Proyecto y fuentes de verdad
+**Core, proyecto y rubro** (`docs/specs/cambios/2026-11-separar-core.md`):
+- Core reutilizable: `core/`, `frontend/src/core/`, `servidor/src/core/`. Nunca importa un rubro (COR-01) y lee
+  lo del cliente solo de `proyecto/`.
+- Este cliente: `proyecto/`, `frontend/src/proyecto/`, `servidor/src/proyecto/`.
+- Negocio: `rubros/eccomerce_distribuidora/` (config compartida), `frontend/src/modules/eccomerce_distribuidora/`
+  y `servidor/src/modulos/eccomerce_distribuidora/`.
+- El core se comparte con https://github.com/NahuelRiveros/CoreSistem.git: `node scripts/core_subir.mjs` y
+  `core_traer.mjs` (`--subir`/`--traer` para hacerlo; solo lo de `core_lista.txt` ya commiteado). Si se agrega a
+  `proyecto/` un archivo que el core lee, sumar su versión genérica a `plantilla_proyecto/`.
+- Las carpetas `_scaffold/` son moldes; la app no las usa. No existen `servidor/src/nucleo/`, `models_v2/` ni
+  `frontend/src/components/ui/`.
 
-Distribuidora con catálogo, presentaciones de productos, carrito invitado y de cuenta,
-notas de pedido, cobros manuales e importación de productos.
-El proyecto es solo distribuidora: gimnasio, kinesiología, indumentaria, stock/kiosco y
-`proyecto_futuro` se eliminaron. El bootstrap borra las tablas viejas de los rubros retirados
-en cada arranque (`servidor/src/proyecto/tablas_retiradas.js`); no volver a agregar código
-de esos rubros.
+## Fuentes de verdad
 
+- `proyecto/gate_config.js`: módulos activos (solo `eccomerce_distribuidora`). Decide qué tablas crea el
+  bootstrap; no cambiarlo como un ajuste visual.
+- `proyecto/client_config.js`: cliente, acceso público, políticas de tienda y carrito (`tienda`), transferencia y
+  datos fiscales de quien factura (`emisorFiscal`).
+- `proyecto/deployment_config.js`: nombre, URLs públicas y carpeta de Cloudinary.
+- Reglas del negocio: `servidor/src/modulos/eccomerce_distribuidora/CLAUDE.md` y `docs/distribuidora-pedidos.md`;
+  leerlos antes de un cambio de negocio.
+- `docs/specs/` (SDD): reglas con código (`USU-03`…) y su test. Antes de programar un cambio se escribe y aprueba
+  su spec de cambio (`docs/specs/README.md`).
+- Si un comentario y el código difieren, comprobar rutas, servicios y tests antes de concluir.
 
-**Core, proyecto y rubro** (spec `docs/specs/cambios/2026-11-separar-core.md`): lo reutilizable vive en
-`core/` (raíz, compartido), `frontend/src/core/` y `servidor/src/core/`; lo de este cliente en `proyecto/`,
-`frontend/src/proyecto/` y `servidor/src/proyecto/`; el negocio en `rubros/eccomerce_distribuidora/` (config
-compartida), `frontend/src/modules/eccomerce_distribuidora/` y `servidor/src/modulos/eccomerce_distribuidora/`.
-El core nunca importa un rubro (test COR-01); lee lo del cliente solo de `proyecto/`. El core se sube además a
-https://github.com/NahuelRiveros/CoreSistem.git con `node scripts/core_subir.mjs` y se traen las mejoras hechas allá con
-`node scripts/core_traer.mjs` (`--subir`/`--traer` para hacerlo; solo
-lo de `core_lista.txt` ya commiteado). `plantilla_proyecto/` es el `proyecto/` genérico que copia
-`scripts/nuevo_proyecto.mjs` en un proyecto nuevo: si se agrega un archivo a `proyecto/` que el core lee,
-sumar su versión genérica a la plantilla.
+## Stack y comandos (desde la raíz)
 
-- `proyecto/gate_config.js`: módulos de la instalación; solo `eccomerce_distribuidora` está activo.
-  Frontend (`core/config/gate_config.js`) y servidor (`core/configuracion_servidor/gate_config.js`) re-exportan este mismo
-  archivo. Decide qué tablas crea el bootstrap; no cambiarlo como un simple ajuste visual.
-- `proyecto/client_config.js`: cliente activo, acceso público, políticas de la tienda y el carrito (`tienda`),
-  datos de transferencia y datos fiscales de quien factura (`emisorFiscal`).
-- `proyecto/deployment_config.js`: nombre, URLs públicas y carpeta de Cloudinary de esta instalación.
-- El resto de la configuración y las reglas del negocio (pedidos, precios, marcas, unidades, fiscal, importación)
-  está en `servidor/src/modulos/eccomerce_distribuidora/CLAUDE.md`: leerlo antes de un cambio de negocio.
-- `docs/specs/`: especificaciones (SDD). Reglas con código (`USU-03`…) y su test; antes de programar un
-  cambio se escribe y aprueba su spec de cambio. Ver `docs/specs/README.md`.
-- `docs/distribuidora-pedidos.md`: contrato y reglas del pedido; leer para cambios de negocio.
-- Ante diferencias entre comentarios y código, comprobar rutas, servicios y tests antes de concluir.
+JavaScript ESM y JSX, sin TypeScript. Frontend: React 19, Vite, Tailwind 4, React Router, TanStack Query, axios,
+React Hook Form y Zod. Servidor: Express 5, Sequelize 6, PostgreSQL y Zod (`validar` del core). No hay
+package.json raíz: `npm --prefix frontend ci` y `npm --prefix servidor ci`.
 
-## Stack y estructura
+- Empezar con `node scripts/mapa.mjs` y la spec del área; buscar con Grep antes de abrir archivos
+  (`docs/specs/core/trabajo_con_claude.md`).
+- Verificar con `node scripts/verificar.mjs` (tests del servidor, lint y build): `--solo <servidor|frontend|lint|build>`
+  mientras se trabaja, `--rapido` sin build, `--completo` con integración y Playwright, `--detalle` para ver la
+  falla entera.
+- Tests sueltos: `servidor/CLAUDE.md` y `frontend/CLAUDE.md`. No hay Vitest, MSW ni Supertest: no anunciar
+  suites que no existen.
+- GitHub Actions corre todo en cada push; `.githooks/pre-commit` corre `--rapido` (se activa con
+  `git config core.hooksPath .githooks`).
 
-JavaScript ESM y JSX; no introducir TypeScript. React 19, Vite, Tailwind 4,
-React Router, TanStack Query, axios, React Hook Form y Zod en el frontend.
-Express 5, Sequelize 6 y PostgreSQL en el servidor, con Zod para validar la entrada (`validar` del core).
+## Base de datos
 
-Mapa del proyecto: `node scripts/mapa.mjs`. El árbol de carpetas y los dos marcos (tienda y panel) están en
-`frontend/src/modules/eccomerce_distribuidora/CLAUDE.md`.
-No existen `servidor/src/nucleo/`, `models_v2/`, ni `frontend/src/components/ui/`
-en esta instalación. No copiar imports o fixtures del gimnasio suponiendo que existen.
-Las carpetas `_scaffold/` son moldes para crear módulos nuevos: la app no las usa.
-
-## Comandos reales (desde la raíz)
-
-No hay package.json raíz ni workspaces; cada paquete instala sus dependencias.
-
-| Acción | Comando |
-| --- | --- |
-| Instalar frontend | `npm --prefix frontend ci` |
-| Instalar servidor | `npm --prefix servidor ci` |
-| Frontend local | `npm --prefix frontend run dev` |
-| Servidor local | `npm --prefix servidor run dev` (ver protección de base) |
-| Lint del frontend | `npm --prefix frontend run lint` |
-| Build del frontend | `npm --prefix frontend run build` |
-| Reglas unitarias | `npm --prefix servidor test` |
-| Integración PostgreSQL | `npm --prefix servidor run test:integration` |
-| Navegador | `npm --prefix frontend run test:e2e` |
-| **Todo, con salida resumida** | `node scripts/verificar.mjs` (tests del servidor, lint y build); `--rapido` (sin build), `--completo` (más integración y Playwright), `--detalle` (salida completa de lo que falle) |
-| Scripts de datos y producción (los corre el usuario) | ver `servidor/CLAUDE.md` |
-
-Un solo test: `node --test --test-name-pattern="carrito" servidor/tests/ux_rules.test.mjs`;
-en Playwright, `npm --prefix frontend run test:e2e -- --project=desktop -g "texto del test"`
-(proyectos: `desktop`, `mobile`, `small-mobile`).
-
-No hay Vitest, MSW ni Supertest configurados. El lint del servidor lo corre `verificar.mjs` (paso "Lint del servidor").
-No anunciar que se ejecutó una suite inexistente.
-
-Para ahorrar tokens: verificar con `node scripts/verificar.mjs` (o filtrando la salida a totales y fallas)
-en vez de leer la salida completa, y correr solo lo afectado mientras se trabaja. Lo pesado lo corre GitHub
-Actions en cada push (`.github/workflows/verificar.yml`: servidor con PostgreSQL propio, lint, build y
-Playwright). El hook `.githooks/pre-commit` corre `--rapido` antes de cada commit; se activa una vez por copia
-del repo con `git config core.hooksPath .githooks`.
-`npm --prefix servidor test` corre todos los `servidor/tests/*.test.mjs`; la integración apunta a
-`checkout.integration.mjs`.
-
-## Gastar pocos tokens (`docs/specs/core/trabajo_con_claude.md`)
-
-- Empezar con `node scripts/mapa.mjs` y la spec del área; buscar con Grep antes de abrir archivos.
-- Probar lo tocado con `node scripts/verificar.mjs --solo <servidor|frontend|lint|build>`.
-- El detalle va a la spec o al `CLAUDE.md` de su carpeta, no a este archivo.
-
-## Base de datos y pruebas
-
-- Proteger los datos de negocio. No ejecutar migraciones, DDL, seeds, escrituras de prueba,
-  scripts de mantenimiento ni sincronizaciones contra la base real como verificación.
-- El arranque de `server.js` ejecuta bootstrap y seed; el bootstrap existente puede hacer
-  `sync({ alter: true })`. Arrancar el backend no es una comprobación de solo lectura.
-  Verificar un destino de desarrollo aislado antes de iniciarlo.
-- Un cambio de esquema/modelos requiere una petición que lo incluya o una decisión explícita.
-- Detalle de esquemas, tests de integración y Playwright: `servidor/CLAUDE.md`.
+- Proteger los datos de negocio: nada de migraciones, DDL, seeds, escrituras de prueba, mantenimiento ni
+  sincronizaciones contra la base real como verificación.
+- Arrancar `server.js` ejecuta bootstrap y seed (puede hacer `sync({ alter: true })`): no es de solo lectura.
+  Verificar antes un destino de desarrollo aislado.
+- Un cambio de esquema o modelos requiere una petición que lo incluya o una decisión explícita.
 
 ## Forma de trabajar
 
 - Explicar en español simple el objetivo y, antes de tocar más de cinco archivos, el plan.
-- Revisar `git status`, las instrucciones aplicables y las implementaciones cercanas.
-  Respetar cambios del usuario, la rama actual y los worktrees existentes.
-- Buscar primero controles, hooks, servicios y configuración reutilizables.
-- Continuar autónomamente con el trabajo autorizado. Preguntar solo por decisiones de negocio
-  que no se puedan resolver con el código/documentación o por acciones fuera de alcance.
-- Cambios enfocados; no extender una tarea con refactors ajenos.
-- No hacer commit, push o despliegue salvo instrucción explícita del usuario.
-- Al cerrar: qué cambió, verificación real y limitaciones. No afirmar que pasó lo que no se ejecutó.
+- Revisar `git status`, las instrucciones aplicables y las implementaciones cercanas; respetar los cambios del
+  usuario, la rama actual y los worktrees.
+- Reutilizar antes de crear: fichas del core (`docs/specs/core/componentes.md`, `servidor.md`, `estilos.md`),
+  hooks, servicios y configuración.
+- Seguir autónomamente con lo autorizado; preguntar solo decisiones de negocio que el código o la documentación
+  no resuelven.
+- Cambios enfocados, sin refactors ajenos. No hacer commit, push ni despliegue sin instrucción explícita.
+- Al cerrar: qué cambió, verificación real y limitaciones. No afirmar lo que no se ejecutó.
 
-## Convenciones de implementación
+## Convenciones
 
-- Archivos nuevos en snake_case; componentes en PascalCase; nombres del negocio en español.
-  Conservar convenciones existentes cuando se amplía un archivo.
+- Archivos nuevos en snake_case, componentes en PascalCase y nombres del negocio en español; conservar las
+  convenciones del archivo que se amplía.
 - `const`, `async/await`, `===`, `?.` y `??`; comentarios sobre decisiones, no sobre lo obvio.
-- React: controles genéricos en `controls/`; pantallas y lógica del rubro en `modules/`.
-  APIs con el cliente `api/http.js`; usar TanStack Query y los patrones existentes para datos.
-  Mantener el adapter de persistencia del carrito, sin reemplazarlo por consultas independientes.
-- Hooks antes de returns condicionales. Cubrir carga, error recuperable, vacío y envío pendiente.
-  Formularios con React Hook Form/Zod cuando corresponda; labels, teclado y tamaños móviles.
-- Reutilizar los tokens de tema y configuración de marca; no cambiar la identidad por aplicar un skill.
-- Servidor: rutas autorizan, controladores adaptan HTTP y servicios contienen negocio/SQL.
-  Mantener los contratos existentes `{ ok, data, mensaje, codigo, ... }`.
-  Los controladores actuales usan try/catch: no quitarlos sin verificar el manejo de errores.
-- Validar body/query/params con las utilidades reales; no inventar `req.datos` ni middlewares.
-  Usar allowlists de campos y parámetros SQL; no interpolar entradas del usuario.
-- Dinero, envío, fusión del carrito y operaciones concurrentes: conservar transacciones,
-  locks y claves de idempotencia. Revisar `services/common/` y tests existentes.
-- Autorización efectiva en servidor, incluyendo propietario del recurso y módulo habilitado.
-  Las rutas del personal usan `requirePermiso(...)` (alcanza con uno) y la interfaz `permisos`/`cumpleAcceso`;
-  no asumir privilegios por nombre de rol. `requireRole` queda para `super_admin` y módulos apagados.
-  Un permiso nuevo se agrega en `core/permisos_config.js` (core) o `proyecto/permisos_rubros.js` (rubro) y lo sincroniza el arranque (`sincronizarPermisos`).
-- Para fechas de negocio usar explícitamente `America/Argentina/Buenos_Aires`.
-- Neon: evitar N+1, listas ilimitadas y polling nuevo sin necesidad. El polling existente de
-  pedidos es parte del comportamiento actual: evaluar su necesidad antes de cambiarlo.
+- Fechas de negocio en `America/Argentina/Buenos_Aires`.
+- React: `frontend/CLAUDE.md`. Servidor (capas, controllers, permisos, dinero y concurrencia): `servidor/CLAUDE.md`.
 
-## Secretos y permisos de Claude
+## Secretos
 
-No leer ni mostrar archivos .env reales, tokens, contraseñas o cadenas de conexión.
-Variables y scripts que leen `.env.produccion`: `servidor/CLAUDE.md`.
-Consultar nombres y ejemplos sanitizados; `VITE_*` es público. No copiar permisos locales
-de otro proyecto ni habilitar bypass de permisos. `.claude/settings.json` conserva permisos
-existentes y agrega comandos de verificación y restricciones del flujo importado.
-Las reglas de herramientas complementan estas instrucciones; no garantizan bloquear todos
-los comandos equivalentes de otras shells.
+No leer ni mostrar `.env` reales, tokens, contraseñas ni cadenas de conexión; usar los nombres y los `.example`.
+`VITE_*` es público. No copiar permisos locales de otro proyecto ni habilitar bypass de permisos. Las reglas de
+`.claude/settings.json` complementan estas instrucciones, pero no bloquean todos los comandos equivalentes.
 
-## Skills y revisión
+## Terminado
 
-Skills en `.claude/skills/`: `feature`, `api-endpoint`, `react-component`,
-`crud-admin`, `auth-rbac`, `dominio-distribuidora`, `e2e-test`, `pre-pr`,
-`security-audit`, `perf-audit`, `frontend-design`.
-Usar cada uno según el trabajo, no ejecutar auditorías completas para cualquier cambio.
-El revisor `.claude/agents/code-reviewer.md` revisa en solo lectura cuando se solicita
-una revisión independiente; no exige delegar todo trabajo.
-
-Las dos copias del skill frontend-design: ver `frontend/CLAUDE.md`.
-
-## Definición de terminado
-
-Verificar lo afectado con los comandos disponibles y comunicar resultados reales.
-Agregar pruebas para lógica de negocio nueva o corregida, con caso válido y error relevante.
-No exigir tests nuevos para cambios puramente documentales o de configuración del agente.
-Sin secretos, depuración accidental, archivos temporales o cambios de base no autorizados.
-Actualizar estas instrucciones si cambian rutas, comandos o arquitectura.
+Verificar lo afectado y comunicar resultados reales. La lógica de negocio nueva o corregida lleva prueba con caso
+válido y error relevante (no hace falta en cambios solo de documentación o de configuración del agente). Sin
+secretos, depuración, archivos temporales ni cambios de base no autorizados. Actualizar estos `CLAUDE.md` si
+cambian rutas, comandos o arquitectura.

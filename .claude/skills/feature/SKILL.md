@@ -19,5 +19,5 @@ Implementar por dependencias:
 - Flujo crítico: aplicar e2e-test y comprobar las reglas de servidor afectadas.
 - Cierre: aplicar pre-pr; informar resultado y cómo reproducir el flujo.
 
-No importar infraestructura de tests del gimnasio ni iniciar el backend para validar documentos.
+No iniciar el backend para validar documentos.
 Si una prueba falla, determinar si el cambio la causó antes de extender el alcance.

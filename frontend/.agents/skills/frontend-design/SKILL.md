@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Create distinctive, production-grade frontend interfaces with high design quality. Use this skill when the user asks to build web components, pages, artifacts, posters, or applications (examples include websites, landing pages, dashboards, React components, HTML/CSS layouts, or when styling/beautifying any web UI). Generates creative, polished code and UI design that avoids generic AI aesthetics.
+description: Rediseña el aspecto de una pieza única (portada, landing, sección de marca) o crea un estilo nuevo, con calidad de producción y sin estética genérica. No usarlo para pantallas comunes de la tienda o el panel: para eso está react-component, con el kit y el tema del core.
 license: Complete terms in LICENSE.txt
 ---
 
