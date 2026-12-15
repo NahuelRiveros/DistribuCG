@@ -10,6 +10,12 @@ se anota arriba de todo con una versión nueva:
 `core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
 hacer a mano.
 
+## 3.1.1 — 2026-12-15
+
+- Pruebas de la vitrina (`kit.spec.js`): el campo "Nombre" se busca como campo de texto, no por etiqueta. En un
+  proyecto cuya marca contiene "nombre" (la plantilla: "[COMPLETAR nombre]") la búsqueda encontraba también el logo
+  del navbar de la vista previa. El chequeo de "el botón no se mueve" espera a que termine la transición.
+
 ## 3.1.0 — 2026-12-15
 
 - **El diseño, en un solo lugar** (EST-24): arriba de `frontend/src/proyecto/config/theme_config.js` van `estilo`,

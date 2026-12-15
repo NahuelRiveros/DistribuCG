@@ -53,7 +53,7 @@ test("KIT-07: el formulario de ejemplo valida y no envía nada", async ({ page }
   await page.goto("/panel/kit");
   await page.getByRole("button", { name: "Probar guardar" }).click();
   await expect(page.getByText("Escribí el nombre.")).toBeVisible();
-  await page.getByLabel("Nombre").fill("Casco");
+  await page.getByRole("textbox", { name: "Nombre", exact: true }).fill("Casco");
   await page.getByRole("button", { name: "Probar guardar" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Se guardaría: Casco (M)" })).toBeVisible();
   expect(envios).toEqual([]);
@@ -122,7 +122,7 @@ test("EST-15, EST-16 y EST-20: cada modelo cambia botones, campos y estructura, 
   await entrar(page, ["super_admin"]);
   await page.goto("/panel/kit");
   const boton = page.getByRole("button", { name: "Principal", exact: true });
-  const campo = page.getByLabel("Nombre");
+  const campo = page.getByRole("textbox", { name: "Nombre", exact: true });
   const estilo = (locator, propiedad) => locator.evaluate((el, p) => getComputedStyle(el)[p], propiedad);
   const elegida = (pieza, nombre) => expect(page.getByRole("navigation", { name: `Probar ${pieza}` }).getByRole("button", { name: new RegExp(`^${nombre}`) })).toHaveAttribute("aria-pressed", "true");
   const deSiempre = { radio: await estilo(boton, "borderTopLeftRadius"), borde: await estilo(campo, "borderTopWidth") };
@@ -154,8 +154,11 @@ test("EST-15, EST-16 y EST-20: cada modelo cambia botones, campos y estructura, 
 
   await page.getByRole("navigation", { name: "Probar modelo" }).getByRole("button", { name: "El del proyecto" }).click();
   await expect.poll(() => estilo(boton, "borderTopLeftRadius")).toBe(deSiempre.radio);
-  await boton.hover();
-  expect(await estilo(boton, "translate")).toMatch(/^(none|0px( 0px)?)$/);
+  // Con el modelo del proyecto (o sin modelo), el botón no se mueve, salvo que ese modelo lo mueva (como Audaz).
+  if ((ESTILOS[tema.estilo]?.variables["--kt-boton-mover"] ?? "0 0") === "0 0") {
+    await boton.hover();
+    await expect.poll(() => estilo(boton, "translate")).toMatch(/^(none|0px( 0px)?)$/);
+  }
   expect(await estilo(campo, "borderTopWidth")).toBe(deSiempre.borde);
   await elegida("barra de navegación", nombreVariante("navbar", DEL_PROYECTO.navbar));
 });
