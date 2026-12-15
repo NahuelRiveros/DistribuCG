@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Globe, Menu, PanelLeftClose, PanelLeftOpen, Store, X } from "lucide-react";
 import LogoMoovs from "../../brand/logo_moovs.jsx";
 import SuscripcionBanner from "../../suscripcion/suscripcion_banner.jsx";
-import ErrorBoundary from "../../ui/error_boundary.jsx";
+import ErrorBoundary from "../../ui/avisos/error_boundary.jsx";
 import { cn } from "../../../utils/cn.js";
 import PanelMenu from "./panel_menu.jsx";
 import PanelUsuario from "./panel_usuario.jsx";

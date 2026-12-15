@@ -17,7 +17,8 @@ ver `playwright.config.js`. No requiere el backend ni una base de datos.
 - `src/core/app/router.jsx` reúne las rutas de `src/core/app/routes/`.
 - `src/modules/eccomerce_distribuidora/` contiene catálogo, administración, perfil,
   carrito, pedidos y sus APIs. Mantener el identificador `eccomerce_distribuidora` tal como está.
-- `src/core/controls/ui/` contiene primitivas reutilizables. `core/controls/carrito/` recibe
+- `src/core/controls/ui/` contiene primitivas reutilizables, en carpetas por uso (`botones/`, `campos/`, `ventanas/`,
+  `listas/`, `avisos/`, `pantalla/`; el detalle en `../docs/specs/core/componentes.md`). `core/controls/carrito/` recibe
   datos/adapters; no acoplarlo a endpoints del rubro. Los controles de pedidos son del rubro
   (`modules/eccomerce_distribuidora/pedidos/controles/`).
 - `src/core/hooks/` es para hooks compartidos. Buscar también los del módulo antes de duplicar.

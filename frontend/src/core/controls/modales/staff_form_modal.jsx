@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useQuery } from "@tanstack/react-query";
-import InputField from "../ui/input_field.jsx";
+import InputField from "../ui/campos/input_field.jsx";
 import { authConfig } from "../../config/auth_config.js";
-import SelectField from "../ui/select_field.jsx";
+import SelectField from "../ui/campos/select_field.jsx";
 import { useAuth } from "../../auth/auth_context.jsx";
 import { obtenerRolesStaff } from "../../api/staff_api.js";
 import { permisosConfig } from "../../../../../core/permisos_config.js";

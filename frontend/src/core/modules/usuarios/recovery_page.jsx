@@ -3,11 +3,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { http } from "../../api/http.js";
 import { authConfig } from "../../config/auth_config.js";
-import AuthLayout from "../../controls/acceso/auth_layout.jsx";
+import AuthLayout from "../../apariencia/acceso/acceso_layout.jsx";
 import { safeReturnTo, authLink } from "../../controls/acceso/return_to.js";
-import InputField from "../../controls/ui/input_field.jsx";
-import FormError from "../../controls/ui/form_error.jsx";
-import ActionButton from "../../controls/ui/action_button.jsx";
+import InputField from "../../controls/ui/campos/input_field.jsx";
+import FormError from "../../controls/ui/campos/form_error.jsx";
+import ActionButton from "../../controls/ui/botones/action_button.jsx";
 export default function RecoveryPage({ reset = false }) {
   const [params] = useSearchParams();
   const token = new URLSearchParams(window.location.hash.slice(1)).get("token");

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { X, DollarSign } from "lucide-react";
-import InputField from "../../../core/controls/ui/input_field.jsx";
-import ComboboxField from "../../../core/controls/ui/combobox_field.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
+import InputField from "../../../core/controls/ui/campos/input_field.jsx";
+import ComboboxField from "../../../core/controls/ui/campos/combobox_field.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
 import { ajustarPreciosMasivo } from "../api/producto_distribuidora_api.js";
 import BotonAyuda from "../../../core/modules/ayuda/boton_ayuda.jsx";
 

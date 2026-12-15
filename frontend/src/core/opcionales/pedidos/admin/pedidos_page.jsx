@@ -1,10 +1,10 @@
 import { ReceiptText, Store, Truck } from "lucide-react";
-import Etiqueta from "../../../controls/ui/etiqueta.jsx";
-import FilaLista, { Lista } from "../../../controls/ui/fila_lista.jsx";
-import Pagination from "../../../controls/ui/pagination.jsx";
-import Pestanas from "../../../controls/ui/pestanas.jsx";
-import SearchField from "../../../controls/ui/search_field.jsx";
-import { Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla_panel.jsx";
+import Etiqueta from "../../../controls/ui/pantalla/etiqueta.jsx";
+import FilaLista, { Lista } from "../../../controls/ui/listas/fila_lista.jsx";
+import Pagination from "../../../controls/ui/listas/pagination.jsx";
+import Pestanas from "../../../controls/ui/listas/pestanas.jsx";
+import SearchField from "../../../controls/ui/campos/search_field.jsx";
+import { Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla/pantalla_panel.jsx";
 import { useFiltrosUrl } from "../../../hooks/use_filtros_url.js";
 import { formatearPrecio } from "../../../utils/dinero.js";
 import { formatearFechaHora } from "../../../utils/formatear_fecha.js";

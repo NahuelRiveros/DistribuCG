@@ -13,7 +13,17 @@ se agrega al kit; si es de un solo negocio, queda en su rubro.
 
 - **Vitrina:** `/panel/kit` (solo el Administrador del sistema) muestra cada pieza con datos de ejemplo, su código y
   cómo se ve en cada estilo. Antes de armar una pantalla, mirar ahí qué pieza sirve.
-- Componentes: `frontend/src/core/controls/ui/`
+- Componentes: `frontend/src/core/controls/ui/`, agrupados por para qué sirven:
+  - `estilos.js`: las clases compartidas de botón, campo y tarjeta (`claseBoton`, `CAMPO`, `TARJETA_FORMA`…).
+  - `botones/`: `ActionButton`, `SubmitButton`.
+  - `campos/`: `InputField`, `SelectField`, `TextareaField`, `ComboboxField`, `SearchField`, `QuantityInput`,
+    `ImageUploadField`, `SelectorOpciones`, `Formulario` y `FormError`.
+  - `ventanas/`: `Modal`, `ConfirmDialog`, `ConfirmarConMotivo`.
+  - `listas/`: `DataGrid`, `FilaLista`, `Pagination`, `Pestanas`, `Pasos`.
+  - `avisos/`: `ErrorBanner`, `ErrorBoundary`, `estados_web` (`Cargando`, `ErrorReintentar`), `AdminEmptyState`,
+    `AdminSpinner`, `AyudaTooltip`.
+  - `pantalla/`: `pantalla_panel` (`Pantalla`, `Encabezado`, `Tarjeta`, `SegunConsulta`, `Casilla`), `AdminStatCard`,
+    `Etiqueta`, `Precio`.
 - Funciones: `frontend/src/core/utils/` (`dinero.js`, `whatsapp.js`, `errores.js`, `formatear_fecha.js`)
 - Hooks: `frontend/src/core/hooks/` (`use_filtros_url.js`)
 
@@ -84,6 +94,7 @@ se agrega al kit; si es de un solo negocio, queda en su rubro.
 | KIT-04 | Un componente del kit no se borra mientras algún proyecto lo use (antes de borrar, revisar los proyectos). | ✅ (se borró solo `tree_view`, sin uso) |
 | KIT-06 | Formularios, listados, filtros con cantidad, selección de opciones, confirmación con motivo y pasos usan `Formulario`, `FilaLista`, `Pestanas`, `SelectorOpciones`, `ConfirmarConMotivo` y `Pasos` (catálogo, pedidos y stock ya los usan). | ✅ |
 | KIT-07 | La vitrina `/panel/kit` muestra cada pieza de esta ficha (salvo `ImageUploadField`, que sube fotos de verdad), solo al Administrador del sistema, sin llamar a la API; el selector de estilo prueba los estilos y al salir deja el del proyecto. | ✅ `core_kit.test.mjs`, `kit.spec.js` |
+| KIT-08 | Las piezas están en `controls/ui/` por uso (`botones/`, `campos/`, `ventanas/`, `listas/`, `avisos/`, `pantalla/`); en la raíz solo queda `estilos.js`. Una pieza nueva va en la carpeta de su uso. | ✅ `core_kit.test.mjs` |
 | KIT-05 | Un test frena colores y botones escritos a mano en pantallas nuevas. | 🚧 con los estilos (`estilos.md`) |
 
 Los proyectos actuales (DistribuCG, MiPadel, Stilos, gissiMoto) conservan sus piezas propias: pasarlos al kit es

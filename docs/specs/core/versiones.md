@@ -12,7 +12,7 @@ publicar un cambio del core sin haberlo probado en todos los proyectos.
    **parche** si arregla.
 2. En CoreSistem, con todo commiteado: `node scripts/core_probar.mjs` lo prueba en una copia de cada proyecto
    (tests, lint y build). `--publicar` hace el push y la etiqueta `vX.Y.Z` solo si todos pasan.
-3. En cada proyecto: `node scripts/core_traer.mjs` muestra de qué versión a cuál pasa y qué hay que hacer;
+3. En cada proyecto (si le falta `.git-core`, antes `node scripts/core_conectar.mjs --conectar`): `node scripts/core_traer.mjs` muestra de qué versión a cuál pasa y qué hay que hacer;
    `--traer` lo aplica. `node scripts/core_estado.mjs` muestra la versión de todos.
 
 ## Reglas
@@ -27,3 +27,8 @@ Tests: `core_versiones.test.mjs`.
 | VER-04 | `core_estado` muestra la versión del core de cada proyecto y, si le faltan cambios, a qué versión llegaría. | ⚠️ |
 | VER-05 | `core_probar` (solo en CoreSistem) prueba lo commiteado en una copia temporal de cada proyecto, sin tocarlos; publica solo si todos pasan y la versión es nueva. | ✅ |
 | VER-06 | `core_subir` no sube cambios si `CAMBIOS.md` no tiene una versión mayor que la de CoreSistem. | ✅ |
+| VER-07 | `core_conectar` sin opciones solo informa: si ya está conectado lo dice; si no, muestra la versión del proyecto y el punto de CoreSistem con el que lo uniría, sin crear nada. | ✅ |
+| VER-08 | `core_conectar --conectar` crea `.git-core` y lo apoya en la etiqueta `v<versión>` o, si no existe, en el último commit de CoreSistem cuyo `CAMBIOS.md` tenga esa versión primero. Si CoreSistem todavía no la tiene, usa la siguiente de `CAMBIOS.md`. | ✅ |
+| VER-09 | Sin versión en el proyecto, sin esa versión en CoreSistem o sin acceso, no crea nada y lo explica; lo que quedó a medio armar se borra. | ✅ |
+| VER-10 | Conectar solo crea `.git-core`: no toca los archivos del proyecto ni su repo. | ✅ |
+| VER-11 | Sin `.git-core`, `core_subir`, `core_traer` y `core_estado` recomiendan `core_conectar` (`core_subir` no crea uno vacío). | ✅ |

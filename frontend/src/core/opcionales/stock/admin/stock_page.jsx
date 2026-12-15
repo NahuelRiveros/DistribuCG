@@ -1,19 +1,19 @@
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { ArrowDownUp, Boxes, History, PowerOff, SlidersHorizontal } from "lucide-react";
-import ConfirmDialog from "../../../controls/ui/confirm_dialog.jsx";
-import Formulario from "../../../controls/ui/formulario.jsx";
-import InputField from "../../../controls/ui/input_field.jsx";
-import Modal from "../../../controls/ui/modal.jsx";
-import Etiqueta from "../../../controls/ui/etiqueta.jsx";
-import Pagination from "../../../controls/ui/pagination.jsx";
-import Pestanas from "../../../controls/ui/pestanas.jsx";
+import ConfirmDialog from "../../../controls/ui/ventanas/confirm_dialog.jsx";
+import Formulario from "../../../controls/ui/campos/formulario.jsx";
+import InputField from "../../../controls/ui/campos/input_field.jsx";
+import Modal from "../../../controls/ui/ventanas/modal.jsx";
+import Etiqueta from "../../../controls/ui/pantalla/etiqueta.jsx";
+import Pagination from "../../../controls/ui/listas/pagination.jsx";
+import Pestanas from "../../../controls/ui/listas/pestanas.jsx";
 import { formatearFechaHora } from "../../../utils/formatear_fecha.js";
 import { useToast } from "../../../controls/toast/use_toast.js";
-import SearchField from "../../../controls/ui/search_field.jsx";
+import SearchField from "../../../controls/ui/campos/search_field.jsx";
 import { mensajeError } from "../../../utils/errores.js";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO } from "../../../controls/ui/estilos.js";
-import { Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla_panel.jsx";
+import { Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla/pantalla_panel.jsx";
 import { useFiltrosUrl } from "../../../hooks/use_filtros_url.js";
 import { useCambiarMinimo, useControlar, useDejarDeControlar, useMovimientos, useMover, useStock } from "../hooks.js";
 

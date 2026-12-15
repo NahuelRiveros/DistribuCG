@@ -9,10 +9,10 @@ import { storefrontConfig as config } from "../storefront_config.js";
 import { formatearPrecio } from "../utils/precio_iva.js";
 import { cantidadConUnidad, describirBulto, textoBultos } from "../../../../../rubros/eccomerce_distribuidora/unidades_config.js";
 import StockBadge from "../../../core/controls/catalog/stock_badge.jsx";
-import QuantityInput from "../../../core/controls/ui/quantity_input.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
+import QuantityInput from "../../../core/controls/ui/campos/quantity_input.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
 
 /**
  * Mismo criterio de marketing que la card del catálogo (ver product_card.jsx):

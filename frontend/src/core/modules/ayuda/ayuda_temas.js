@@ -1,4 +1,4 @@
-import { itemVisible } from "../../controls/layout/navbar/navbar_permissions.js";
+import { itemVisible } from "../../apariencia/navbar/navbar_permissions.js";
 
 /**
  * Ayuda del panel (AYU-01 a AYU-09): solo datos y reglas, sin pantallas (lo prueban los tests de Node).

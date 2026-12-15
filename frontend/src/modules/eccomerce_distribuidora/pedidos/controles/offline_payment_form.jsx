@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
-import InputField from "../../../../core/controls/ui/input_field.jsx";
-import SelectField from "../../../../core/controls/ui/select_field.jsx";
-import ActionButton from "../../../../core/controls/ui/action_button.jsx";
-import ErrorBanner from "../../../../core/controls/ui/error_banner.jsx";
+import InputField from "../../../../core/controls/ui/campos/input_field.jsx";
+import SelectField from "../../../../core/controls/ui/campos/select_field.jsx";
+import ActionButton from "../../../../core/controls/ui/botones/action_button.jsx";
+import ErrorBanner from "../../../../core/controls/ui/avisos/error_banner.jsx";
 import { money } from "./order_format.js";
 
 // Conserva la misma operación ante una respuesta incierta, incluso al recargar.

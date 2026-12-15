@@ -1,7 +1,7 @@
 import { useState } from "react";
-import Modal from "../../../core/controls/ui/modal.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
+import Modal from "../../../core/controls/ui/ventanas/modal.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
 import { guardarMiPerfil } from "../api/perfil_cliente_api.js";
 import PerfilCampos from "../perfil/perfil_campos.jsx";
 import { problemaFiscal } from "../../../../../core/fiscal_config.js";

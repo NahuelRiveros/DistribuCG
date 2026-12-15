@@ -27,10 +27,10 @@ const git = (params, opciones = {}) => execFileSync("git", params, { cwd: RAIZ, 
 // safecrlf apagado: sin el aviso "LF will be replaced by CRLF" por cada archivo (el contenido no cambia).
 const gitCore = (params) => git(["-c", "core.safecrlf=false", ...params], { env: { ...process.env, GIT_DIR: GIT_CORE, GIT_WORK_TREE: RAIZ } });
 
+// VER-11: un .git-core creado vacío no comparte historia con CoreSistem; core_conectar lo arma desde la versión del proyecto.
 if (!fs.existsSync(GIT_CORE)) {
-  gitCore(["init", "-q", "-b", "main"]);
-  gitCore(["remote", "add", "origin", REPO_CORE]);
-  console.log(`Creado el repo del core en .git-core (remoto: ${REPO_CORE}).`);
+  console.log(`Este proyecto no está conectado al core (${REPO_CORE}): falta .git-core. Primero: node scripts/core_conectar.mjs`);
+  process.exit(1);
 }
 
 const archivos = archivosDelCore(git(["ls-files"]).split("\n").filter(Boolean));

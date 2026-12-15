@@ -4,7 +4,7 @@ import { LogIn, Package, ShoppingBag, Trash2 } from "lucide-react";
 import { useAuth } from "../../../auth/auth_context.jsx";
 import { authLink } from "../../../controls/acceso/return_to.js";
 import { authConfig } from "../../../config/auth_config.js";
-import QuantityInput from "../../../controls/ui/quantity_input.jsx";
+import QuantityInput from "../../../controls/ui/campos/quantity_input.jsx";
 import { imagenCloudinary } from "../../../utils/imagen_cloudinary.js";
 import { formatearPrecio } from "../../../utils/dinero.js";
 import { BOTON_PRIMARIO, BOTON_SECUNDARIO } from "../../../controls/ui/estilos.js";

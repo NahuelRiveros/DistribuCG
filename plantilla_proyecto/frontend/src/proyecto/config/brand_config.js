@@ -17,6 +17,8 @@ export const clientes = {
     // menuMovil: { lema: "Arriba de los links", titulo: "Tarjeta de ingreso", texto: "Debajo del título", pie: "Al final" },
     // Tipografías propias (opcional): sin esto, las del estilo elegido en theme_config.js (o las de siempre).
     // fuentes: { display: "'Bricolage Grotesque', sans-serif", body: "'Plus Jakarta Sans', sans-serif" },
+    // Foto del lado de la marca en el ingreso "partido" (estructura.acceso en theme_config.js; opcional):
+    // imagenAcceso: "/acceso.jpg",
   },
 };
 

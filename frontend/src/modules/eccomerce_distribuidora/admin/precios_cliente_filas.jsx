@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { CheckCheck } from "lucide-react";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import Pagination from "../../../core/controls/ui/pagination.jsx";
-import SearchField from "../../../core/controls/ui/search_field.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import Pagination from "../../../core/controls/ui/listas/pagination.jsx";
+import SearchField from "../../../core/controls/ui/campos/search_field.jsx";
 import { useToast } from "../../../core/controls/toast/use_toast.js";
 import { formatearPrecio } from "../utils/precio_iva.js";
 import { useDecidir, useFilasPrecios, mensajeDeError } from "./use_precios_cliente.js";

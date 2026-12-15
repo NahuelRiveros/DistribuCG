@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Package, Trash2 } from "lucide-react";
-import QuantityInput from "../ui/quantity_input.jsx";
+import QuantityInput from "../ui/campos/quantity_input.jsx";
 // `etiquetaDescuento`: texto del chip cuando item.precio_referencia (tachado) es mayor al precio.
 export default function CartItem({ item, to, formatPrice, maxQuantity, onQuantity, onRemove, disabled, etiquetaDescuento }) {
   const referencia = Number(item.precio_referencia) > Number(item.precio) ? Number(item.precio_referencia) : null;

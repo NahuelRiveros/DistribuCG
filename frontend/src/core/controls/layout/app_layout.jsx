@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Navbar from "./navbar/navbar.jsx";
-import Footer from "./footer.jsx";
+import Navbar from "../../apariencia/navbar/navbar.jsx";
+import Footer from "../../apariencia/footer/footer.jsx";
 import AnunciosBanner from "./anuncios_banner.jsx";
 import SuscripcionBanner from "../suscripcion/suscripcion_banner.jsx";
-import ErrorBoundary from "../ui/error_boundary.jsx";
+import ErrorBoundary from "../ui/avisos/error_boundary.jsx";
 import { pantallasActivas } from "../../app/pantallas_activas.js";
 
 // SIS-57: avisos de los rubros para todo el sitio, debajo de la barra (ej. "tu plan vence en 5 días").

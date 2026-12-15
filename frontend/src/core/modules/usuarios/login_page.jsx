@@ -4,10 +4,10 @@ import { useForm } from "react-hook-form";
 import { useAuth } from "../../auth/auth_context.jsx";
 import { authConfig } from "../../config/auth_config.js";
 import { safeReturnTo, authLink } from "../../controls/acceso/return_to.js";
-import AuthLayout from "../../controls/acceso/auth_layout.jsx";
-import InputField from "../../controls/ui/input_field.jsx";
-import FormError from "../../controls/ui/form_error.jsx";
-import ActionButton from "../../controls/ui/action_button.jsx";
+import AuthLayout from "../../apariencia/acceso/acceso_layout.jsx";
+import InputField from "../../controls/ui/campos/input_field.jsx";
+import FormError from "../../controls/ui/campos/form_error.jsx";
+import ActionButton from "../../controls/ui/botones/action_button.jsx";
 import BotonGoogle from "../../controls/acceso/boton_google.jsx";
 export default function LoginPage() {
   const [params] = useSearchParams();

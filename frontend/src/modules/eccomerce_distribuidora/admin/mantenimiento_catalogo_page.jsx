@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, Download, PackagePlus, Trash2 } from "lucide-react";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import Modal from "../../../core/controls/ui/modal.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import Modal from "../../../core/controls/ui/ventanas/modal.jsx";
 import { downloadBlob } from "../../../core/controls/importacion/download.js";
 import { useToast } from "../../../core/controls/toast/use_toast.js";
 import { FRASE_LIMPIAR } from "../api/mantenimiento_catalogo_api.js";

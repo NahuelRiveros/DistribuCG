@@ -7,7 +7,7 @@ import { router } from "./core/app/router.jsx";
 import { AuthProvider } from "./core/auth/auth_context.jsx"; // Login Futuro
 import { ToastProvider } from "./core/controls/toast/toast_context.jsx";
 import { pantallasActivas } from "./core/app/pantallas_activas.js";
-import "./core/controls/config/apply_brand_theme.js";
+import "./core/apariencia/aplicar_apariencia.js";
 import "./index.css"
 
 // Cada módulo (opcional o rubro) puede aportar un proveedor (ej. su carrito) alrededor del router.

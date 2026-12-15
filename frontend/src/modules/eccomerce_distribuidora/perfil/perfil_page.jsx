@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { UserCircle, Check } from "lucide-react";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
 import { useToast } from "../../../core/controls/toast/use_toast.js";
 import { getMiPerfil, guardarMiPerfil } from "../api/perfil_cliente_api.js";
 import PerfilCampos from "./perfil_campos.jsx";

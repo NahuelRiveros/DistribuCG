@@ -22,7 +22,7 @@ function estado(carpeta) {
   const origen = (() => { try { return git(["remote", "get-url", "origin"]); } catch { return ""; } })();
   if (!fs.existsSync(path.join(carpeta, ".git-core"))) {
     // CoreSistem mismo no es un proyecto: no se lista.
-    return sinGit(origen) === sinGit(REPO_CORE) ? null : `${nombre}: sin conectar al core (le falta .git-core; ver README).`;
+    return sinGit(origen) === sinGit(REPO_CORE) ? null : `${nombre}: sin conectar al core (le falta .git-core: node scripts/core_conectar.mjs).`;
   }
   // Índice aparte: mirar no cambia el del repo del core.
   const indice = path.join(os.tmpdir(), `core-estado-${process.pid}-${nombre}`);

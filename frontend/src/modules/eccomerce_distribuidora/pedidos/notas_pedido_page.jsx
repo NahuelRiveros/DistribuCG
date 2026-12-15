@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../../../core/auth/auth_context.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import SearchField from "../../../core/controls/ui/search_field.jsx";
-import SelectField from "../../../core/controls/ui/select_field.jsx";
-import Pagination from "../../../core/controls/ui/pagination.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import SearchField from "../../../core/controls/ui/campos/search_field.jsx";
+import SelectField from "../../../core/controls/ui/campos/select_field.jsx";
+import Pagination from "../../../core/controls/ui/listas/pagination.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
 import { ESTADOS, ESTADOS_PAGO } from "../config/order_config.js";
 import { tienePermiso } from "../../../../../core/permisos_config.js";
 import {

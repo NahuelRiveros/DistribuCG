@@ -1,6 +1,6 @@
-import InputField from "../ui/input_field.jsx";
-import SelectField from "../ui/select_field.jsx";
-import ActionButton from "../ui/action_button.jsx";
+import InputField from "../ui/campos/input_field.jsx";
+import SelectField from "../ui/campos/select_field.jsx";
+import ActionButton from "../ui/botones/action_button.jsx";
 export default function ColumnMapping({ config, preview, mapping, onMapping, options, onOption, busy, onValidate, profiles, profileName, onProfileName, onSaveProfile, onProfile }) {
   return <section aria-label="Mapeo de columnas" className="min-w-0 space-y-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <div><h2 className="text-lg font-bold">2. Relacionar columnas y definir la carga</h2><p className="text-sm text-slate-600">{preview.total.toLocaleString("es-AR")} filas detectadas. Revisá las asociaciones sugeridas.</p></div>

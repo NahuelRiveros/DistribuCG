@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { CalendarDays, Image as ImageIcon, Megaphone, Pencil, Plus, RotateCw, Trash2 } from "lucide-react";
-import AdminSpinner from "../../../controls/ui/admin_spinner.jsx";
-import AdminEmptyState from "../../../controls/ui/admin_empty_state.jsx";
-import ConfirmDialog from "../../../controls/ui/confirm_dialog.jsx";
-import ErrorBanner from "../../../controls/ui/error_banner.jsx";
+import AdminSpinner from "../../../controls/ui/avisos/admin_spinner.jsx";
+import AdminEmptyState from "../../../controls/ui/avisos/admin_empty_state.jsx";
+import ConfirmDialog from "../../../controls/ui/ventanas/confirm_dialog.jsx";
+import ErrorBanner from "../../../controls/ui/avisos/error_banner.jsx";
 import { useToast } from "../../../controls/toast/use_toast.js";
 import { useBannersAdmin, useGestionBanners, mensajeDeError } from "../../../hooks/use_banners.js";
 import { imagenCloudinary } from "../../../utils/imagen_cloudinary.js";

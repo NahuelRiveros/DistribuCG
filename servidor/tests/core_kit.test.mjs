@@ -56,3 +56,13 @@ test("KIT-07: la vitrina (/panel/kit) muestra cada pieza de la ficha, solo para 
   assert.match(rutas, /path: "\/panel\/kit", element: protegida\(<KitPage \/>, \["super_admin"\]\)/);
   assert.doesNotMatch(vitrina, /\/api\/|useQuery|axios/, "la vitrina no llama a la API");
 });
+
+test("KIT-08: las piezas del kit están en su carpeta por uso; en la raíz de controls/ui/ solo queda estilos.js", () => {
+  const UI = path.join(CORE_WEB, "controls/ui");
+  const CARPETAS = ["avisos", "botones", "campos", "listas", "pantalla", "ventanas"];
+  const entradas = readdirSync(UI, { withFileTypes: true });
+  assert.deepEqual(entradas.filter((e) => e.isFile()).map((e) => e.name), ["estilos.js"]);
+  assert.deepEqual(entradas.filter((e) => e.isDirectory()).map((e) => e.name).sort(), CARPETAS);
+  // Nadie importa una pieza desde la ruta vieja (controls/ui/<pieza>.jsx).
+  assert.deepEqual(buscar(/controls\/ui\/(?!estilos\.js)[a-z_]+(\.jsx)?["']/), []);
+});

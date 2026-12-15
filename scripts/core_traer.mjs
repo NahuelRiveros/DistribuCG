@@ -26,7 +26,7 @@ const gitCore = (params) => execFileSync("git", ["-c", "core.safecrlf=false", ..
 }).trim();
 
 if (!fs.existsSync(GIT_CORE)) {
-  console.log("Todavía no hay .git-core en este proyecto: corré primero node scripts/core_subir.mjs.");
+  console.log("Este proyecto no está conectado al core: falta .git-core. Primero: node scripts/core_conectar.mjs");
   process.exit(1);
 }
 

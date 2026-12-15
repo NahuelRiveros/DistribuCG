@@ -2,37 +2,43 @@ import { useEffect, useRef, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { Package, ShoppingBag, Truck } from "lucide-react";
 import { ESTILOS } from "../../../../../core/estilos.js";
-import { aplicarEstilo } from "../../controls/config/aplicar_estilo.js";
-import ActionButton from "../../controls/ui/action_button.jsx";
-import AdminEmptyState from "../../controls/ui/admin_empty_state.jsx";
-import AdminSpinner from "../../controls/ui/admin_spinner.jsx";
-import AyudaTooltip from "../../controls/ui/ayuda_tooltip.jsx";
-import ComboboxField from "../../controls/ui/combobox_field.jsx";
-import ConfirmDialog from "../../controls/ui/confirm_dialog.jsx";
-import ConfirmarConMotivo from "../../controls/ui/confirmar_con_motivo.jsx";
-import DataGrid from "../../controls/ui/data_grid.jsx";
-import ErrorBanner from "../../controls/ui/error_banner.jsx";
-import { Cargando, ErrorReintentar } from "../../controls/ui/estados_web.jsx";
-import Etiqueta from "../../controls/ui/etiqueta.jsx";
-import FilaLista, { Lista } from "../../controls/ui/fila_lista.jsx";
-import FormError from "../../controls/ui/form_error.jsx";
-import Formulario, { BarraAcciones } from "../../controls/ui/formulario.jsx";
-import InputField from "../../controls/ui/input_field.jsx";
-import Modal from "../../controls/ui/modal.jsx";
-import Pagination from "../../controls/ui/pagination.jsx";
-import { Casilla, Encabezado, Pantalla, SegunConsulta, Tarjeta } from "../../controls/ui/pantalla_panel.jsx";
-import Pasos from "../../controls/ui/pasos.jsx";
-import Pestanas from "../../controls/ui/pestanas.jsx";
-import Precio from "../../controls/ui/precio.jsx";
-import QuantityInput from "../../controls/ui/quantity_input.jsx";
-import SearchField from "../../controls/ui/search_field.jsx";
-import SelectField from "../../controls/ui/select_field.jsx";
-import SelectorOpciones from "../../controls/ui/selector_opciones.jsx";
-import TextareaField from "../../controls/ui/textarea_field.jsx";
+import { ESTRUCTURAS } from "../../../../../core/estructuras.js";
+import { aplicarEstilo } from "../../apariencia/aplicar_estilo.js";
+import { estructuraDelProyecto, probarVariante, useVariante } from "../../apariencia/elegir_variante.js";
+import Navbar from "../../apariencia/navbar/navbar.jsx";
+import Footer from "../../apariencia/footer/footer.jsx";
+import AuthLayout from "../../apariencia/acceso/acceso_layout.jsx";
+import ActionButton from "../../controls/ui/botones/action_button.jsx";
+import AdminEmptyState from "../../controls/ui/avisos/admin_empty_state.jsx";
+import AdminSpinner from "../../controls/ui/avisos/admin_spinner.jsx";
+import AyudaTooltip from "../../controls/ui/avisos/ayuda_tooltip.jsx";
+import ComboboxField from "../../controls/ui/campos/combobox_field.jsx";
+import ConfirmDialog from "../../controls/ui/ventanas/confirm_dialog.jsx";
+import ConfirmarConMotivo from "../../controls/ui/ventanas/confirmar_con_motivo.jsx";
+import DataGrid from "../../controls/ui/listas/data_grid.jsx";
+import ErrorBanner from "../../controls/ui/avisos/error_banner.jsx";
+import { Cargando, ErrorReintentar } from "../../controls/ui/avisos/estados_web.jsx";
+import Etiqueta from "../../controls/ui/pantalla/etiqueta.jsx";
+import FilaLista, { Lista } from "../../controls/ui/listas/fila_lista.jsx";
+import FormError from "../../controls/ui/campos/form_error.jsx";
+import Formulario, { BarraAcciones } from "../../controls/ui/campos/formulario.jsx";
+import InputField from "../../controls/ui/campos/input_field.jsx";
+import Modal from "../../controls/ui/ventanas/modal.jsx";
+import Pagination from "../../controls/ui/listas/pagination.jsx";
+import { Casilla, Encabezado, Pantalla, SegunConsulta, Tarjeta } from "../../controls/ui/pantalla/pantalla_panel.jsx";
+import Pasos from "../../controls/ui/listas/pasos.jsx";
+import Pestanas from "../../controls/ui/listas/pestanas.jsx";
+import Precio from "../../controls/ui/pantalla/precio.jsx";
+import QuantityInput from "../../controls/ui/campos/quantity_input.jsx";
+import SearchField from "../../controls/ui/campos/search_field.jsx";
+import SelectField from "../../controls/ui/campos/select_field.jsx";
+import SelectorOpciones from "../../controls/ui/campos/selector_opciones.jsx";
+import TextareaField from "../../controls/ui/campos/textarea_field.jsx";
 
 // Vitrina del kit (KIT-07): cada pieza de docs/specs/core/componentes.md dibujada con datos de ejemplo y el código
 // para usarla. No llama a la API. El selector de estilo prueba los estilos sobre toda la página y, al salir, deja
-// el del proyecto como estaba.
+// el del proyecto como estaba. El de estructura (EST-11) prueba las variantes de navbar, footer y acceso con una vista
+// previa; al salir, también vuelve la del proyecto.
 
 const OPCIONES_ESTILO = [{ valor: "", texto: "El del proyecto" }, ...Object.entries(ESTILOS).map(([valor, e]) => ({ valor, texto: e.nombre }))];
 const VARIANTES = [["principal", "Principal"], ["secundario", "Secundario"], ["peligro", "Peligro"], ["compra", "Compra"], ["whatsapp", "WhatsApp"]];
@@ -62,8 +68,37 @@ function useEstiloDePrueba() {
     const raiz = document.documentElement;
     restaurar(raiz, original.current);
     if (estilo) aplicarEstilo(estilo, raiz);
+    // EST-20: el modelo se prueba completo, con su navbar, footer y acceso (sin modelo, vuelve la del proyecto).
+    for (const pieza of Object.keys(ESTRUCTURAS)) probarVariante(pieza, estilo ? ESTILOS[estilo].estructura?.[pieza] : null);
   }, [estilo]);
   return [estilo, setEstilo];
+}
+
+const VISTA_PREVIA = {
+  navbar: () => <div className="[&_header]:!static"><Navbar /></div>,
+  footer: () => <Footer />,
+  acceso: () => <AuthLayout muestra title="Ingresá a tu cuenta" subtitle="Vista previa: el formulario real va acá."><div className="h-24 rounded-xl border border-dashed border-(--kt-border)" /></AuthLayout>,
+};
+
+/** Prueba las variantes de cada pieza; al salir de la vitrina vuelve la estructura del proyecto (EST-11). */
+function ProbarEstructura() {
+  useEffect(() => () => { for (const pieza of Object.keys(ESTRUCTURAS)) probarVariante(pieza, null); }, []);
+  return Object.entries(ESTRUCTURAS).map(([pieza, definicion]) => <PiezaDePrueba key={pieza} pieza={pieza} definicion={definicion} />);
+}
+
+function PiezaDePrueba({ pieza, definicion }) {
+  const actual = useVariante(pieza);
+  const Vista = VISTA_PREVIA[pieza];
+  const opciones = Object.entries(definicion.variantes).map(([valor, v]) => ({ valor, texto: valor === estructuraDelProyecto[pieza] ? `${v.nombre} (la del proyecto)` : v.nombre }));
+  return (
+    <Tarjeta titulo={definicion.nombre}>
+      <Pestanas etiqueta={`Probar ${definicion.nombre.toLowerCase()}`} opciones={opciones} valor={actual} onCambiar={(clave) => probarVariante(pieza, clave)} />
+      <p className="mt-3 text-sm wrap-anywhere text-slate-600">
+        {definicion.variantes[actual].descripcion} Para usarla: estructura = {`{ ${pieza}: "${actual}" }`} en frontend/src/proyecto/config/theme_config.js.
+      </p>
+      <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200" data-vista-previa={pieza}><Vista /></div>
+    </Tarjeta>
+  );
 }
 
 function Muestra({ titulo, codigo, children }) {
@@ -216,12 +251,13 @@ export default function KitPage() {
   return (
     <Pantalla>
       <Encabezado titulo="Vitrina del kit" descripcion="Las piezas del core con datos de ejemplo y el código para usarlas (docs/specs/core/componentes.md)." />
-      <Tarjeta titulo="Estilo">
-        <Pestanas etiqueta="Probar estilo" opciones={OPCIONES_ESTILO} valor={estilo} onCambiar={setEstilo} />
+      <Tarjeta titulo="Modelo">
+        <Pestanas etiqueta="Probar modelo" opciones={OPCIONES_ESTILO} valor={estilo} onCambiar={setEstilo} />
         <p className="mt-3 text-sm wrap-anywhere text-slate-600">
-          {estilo ? `${ESTILOS[estilo].descripcion} Solo se prueba acá: al salir vuelve el del proyecto. Para usarlo: estilo = "${estilo}" en frontend/src/proyecto/config/theme_config.js.` : "Así se ve con el estilo y los colores de este proyecto."}
+          {estilo ? `${ESTILOS[estilo].descripcion} Cambia botones, campos y tarjetas de toda la página, y abajo su navbar, footer y acceso. Solo se prueba acá: al salir vuelve el del proyecto. Para usarlo: estilo = "${estilo}" en frontend/src/proyecto/config/theme_config.js.` : "Así se ve con el modelo y los colores de este proyecto."}
         </p>
       </Tarjeta>
+      <ProbarEstructura />
 
       <Muestra titulo="Botones" codigo={`<ActionButton variante="peligro" onClick={…}>Cancelar pedido</ActionButton>
 <ActionButton to="/admin/x/nuevo">Nuevo</ActionButton>   <ActionButton cargando>Guardando</ActionButton>

@@ -15,7 +15,7 @@ import { panelGestionLink } from "./panel_gestion.js";
 // el dropdown en más archivos — ver admin_dropdown.js.
 //
 // `extras` son componentes que se renderizan en la barra, junto al login/user
-// box — así controls/layout/navbar.jsx no necesita importar directamente
+// box — así apariencia/navbar/navbar.jsx no necesita importar directamente
 // módulos opcionales (ej. carrito). Cada componente decide por su cuenta si
 // se muestra o no.
 //

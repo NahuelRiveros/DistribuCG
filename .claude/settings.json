@@ -15,6 +15,7 @@
       "Bash(node scripts/verificar.mjs --completo)",
       "Bash(node scripts/mapa.mjs)",
       "Bash(node scripts/core_estado.mjs)",
+      "Bash(node scripts/core_conectar.mjs)",
       "Bash(node scripts/core_traer.mjs)",
       "Bash(node scripts/core_subir.mjs)",
       "Bash(node scripts/core_subir.mjs --ver)",

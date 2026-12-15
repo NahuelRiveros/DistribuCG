@@ -12,7 +12,8 @@ frontend/src/
   core/app/router.jsx, routes/     rutas del core (las del rubro las aporta su módulo)
   core/auth/                       sesión y permisos de interfaz
   core/api/                        cliente HTTP y APIs comunes
-  core/controls/                   controles compartidos, layout, carrito, catálogo, importación
+  core/apariencia/                 navbar, footer, ingreso y registro: estilo y variantes (docs/specs/core/estilos.md)
+  core/controls/                   controles compartidos, marcos, carrito, catálogo, importación
   core/controls/layout/panel/      marco del panel de gestión (/panel): menú lateral por rol
   core/controls/ui/                campos, modal, data_grid, confirm_dialog
   core/modules/                    pantallas del core (usuarios, panel, home, ayuda) y molde _scaffold

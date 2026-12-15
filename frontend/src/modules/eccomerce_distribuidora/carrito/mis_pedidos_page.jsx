@@ -5,8 +5,8 @@ import { useAuth } from "../../../core/auth/auth_context.jsx";
 import { storefrontConfig } from "../storefront_config.js";
 import OrderSummary from "../pedidos/controles/order_summary.jsx";
 import { queSigue } from "../pedidos/controles/mensajes_estado.js";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
 import { getMisNotasPedido } from "../api/nota_pedido_api.js";
 
 /** PED-76: resumen de los pedidos del cliente; el detalle (cobro, cancelar, historial) está en cada pedido. */

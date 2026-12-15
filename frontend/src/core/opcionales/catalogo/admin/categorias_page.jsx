@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { CornerDownRight, FolderTree, Pencil, Plus, Trash2 } from "lucide-react";
-import ConfirmDialog from "../../../controls/ui/confirm_dialog.jsx";
-import Formulario from "../../../controls/ui/formulario.jsx";
-import InputField from "../../../controls/ui/input_field.jsx";
-import Modal from "../../../controls/ui/modal.jsx";
-import SelectField from "../../../controls/ui/select_field.jsx";
+import ConfirmDialog from "../../../controls/ui/ventanas/confirm_dialog.jsx";
+import Formulario from "../../../controls/ui/campos/formulario.jsx";
+import InputField from "../../../controls/ui/campos/input_field.jsx";
+import Modal from "../../../controls/ui/ventanas/modal.jsx";
+import SelectField from "../../../controls/ui/campos/select_field.jsx";
 import { useToast } from "../../../controls/toast/use_toast.js";
 import { mensajeError } from "../../../utils/errores.js";
 import { BOTON_PELIGRO, BOTON_PRIMARIO, BOTON_SECUNDARIO } from "../../../controls/ui/estilos.js";
-import { Casilla, Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla_panel.jsx";
+import { Casilla, Encabezado, Pantalla, SegunConsulta } from "../../../controls/ui/pantalla/pantalla_panel.jsx";
 import { arbolCategorias } from "../arbol.js";
 import { useCategoriasPanel, useEliminarCategoria, useGuardarCategoria } from "../hooks.js";
 

@@ -1,8 +1,8 @@
 import { PackageSearch } from "lucide-react";
-import Pagination from "../../../controls/ui/pagination.jsx";
-import SearchField from "../../../controls/ui/search_field.jsx";
+import Pagination from "../../../controls/ui/listas/pagination.jsx";
+import SearchField from "../../../controls/ui/campos/search_field.jsx";
 import { BOTON_SECUNDARIO } from "../../../controls/ui/estilos.js";
-import { Cargando, ErrorReintentar } from "../../../controls/ui/estados_web.jsx";
+import { Cargando, ErrorReintentar } from "../../../controls/ui/avisos/estados_web.jsx";
 import { useFiltrosUrl } from "../../../hooks/use_filtros_url.js";
 import { useCategorias, useProductos } from "../hooks.js";
 import FiltroCategorias from "./filtro_categorias.jsx";

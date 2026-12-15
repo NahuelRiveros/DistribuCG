@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import InputField from "../../../core/controls/ui/input_field.jsx";
-import SelectField from "../../../core/controls/ui/select_field.jsx";
+import InputField from "../../../core/controls/ui/campos/input_field.jsx";
+import SelectField from "../../../core/controls/ui/campos/select_field.jsx";
 import { getProvincias, getDepartamentos, getLocalidades } from "../../../core/api/ubicacion_api.js";
 import { OPCIONES_CONDICION_IVA } from "./perfil_constantes.js";
 import { condicionIva as datosCondicion } from "../../../../../core/fiscal_config.js";

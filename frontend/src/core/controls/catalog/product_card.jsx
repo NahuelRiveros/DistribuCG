@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Package, ShoppingBag, Tag } from "lucide-react";
-import ActionButton from "../ui/action_button.jsx";
+import ActionButton from "../ui/botones/action_button.jsx";
 import StockBadge from "./stock_badge.jsx";
 
 /**

@@ -45,6 +45,8 @@ se suban, anotarlas una vez en `.git/info/exclude`: `/proyecto/`, `/frontend/src
 El proyecto tiene un segundo repositorio git en `.git-core/` que apunta a este repo. `core_lista.txt` dice
 qué archivos son del core. Solo viajan archivos ya commiteados, y nunca `proyecto/`, los rubros ni los `.env`.
 
+- **¿Falta `.git-core`?** (otra PC, un clon nuevo): `node scripts/core_conectar.mjs` dice con qué versión lo uniría y
+  `--conectar` lo arma desde la versión de `CAMBIOS.md`, sin tocar los archivos del proyecto.
 - **Del proyecto al core:** `node scripts/core_subir.mjs` muestra qué cambió; `--subir` lo sube.
 - **Del core al proyecto:** `node scripts/core_traer.mjs` muestra qué hay nuevo en este repo; `--traer` lo
   aplica a los archivos del proyecto (después: `node scripts/verificar.mjs` y commitear en el proyecto).

@@ -3,7 +3,7 @@ import { tienda } from "./opciones.js";
 // Cómo se muestra cada estado (MPE-07). Las reglas de qué paso se puede dar las decide el servidor.
 export const PASOS = ["recibido", "confirmado", "listo", "entregado"];
 export const NOMBRE_ESTADO = { recibido: "Recibido", confirmado: "Confirmado", listo: "Listo", entregado: "Entregado", cancelado: "Cancelado" };
-/** Tono de la etiqueta de cada estado (controls/ui/etiqueta.jsx). */
+/** Tono de la etiqueta de cada estado (controls/ui/pantalla/etiqueta.jsx). */
 export const TONO_ESTADO = { recibido: "aviso", confirmado: "info", listo: "destacado", entregado: "exito", cancelado: "neutro" };
 export const NOMBRE_ENTREGA = { retiro: tienda.textos.retiro, envio: tienda.textos.envio };
 

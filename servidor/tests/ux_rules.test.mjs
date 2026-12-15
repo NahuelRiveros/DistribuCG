@@ -18,7 +18,7 @@ import { arcaConfig, credencialesArca, estadoArca } from "../src/core/configurac
 import { armarComprobante, desglosarIva, documentoReceptor } from "../src/core/services/facturacion/arca_comprobante.js";
 import { safeReturnTo } from "../../frontend/src/core/controls/acceso/return_to.js";
 import { readGuestCart, mergeGuestItems } from "../../frontend/src/core/controls/carrito/guest_storage.js";
-import { filtrarNavbarPorRol } from "../../frontend/src/core/controls/layout/navbar/navbar_permissions.js";
+import { filtrarNavbarPorRol } from "../../frontend/src/core/apariencia/navbar/navbar_permissions.js";
 import { clasificarIdentificador, esNombreUsuarioValido } from "../src/core/services/common/nombre_usuario.js";
 import { celularValido, datosClienteCompletos, validarDatosCliente } from "../src/modulos/eccomerce_distribuidora/services/datos_cliente.js";
 import { normalizeRows } from "../src/modulos/eccomerce_distribuidora/services/importacion/normalize.js";

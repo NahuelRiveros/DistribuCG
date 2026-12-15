@@ -8,9 +8,9 @@ import { useImportWizard } from "../../../core/controls/importacion/use_import_w
 import FileOptions from "../../../core/controls/importacion/file_options.jsx";
 import ColumnMapping from "../../../core/controls/importacion/column_mapping.jsx";
 import ImportReview from "../../../core/controls/importacion/import_review.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
-import Modal from "../../../core/controls/ui/modal.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
+import Modal from "../../../core/controls/ui/ventanas/modal.jsx";
 import BotonAyuda from "../../../core/modules/ayuda/boton_ayuda.jsx";
 export default function ImportacionDistribuidoraPage() {
   const { usuario } = useAuth();

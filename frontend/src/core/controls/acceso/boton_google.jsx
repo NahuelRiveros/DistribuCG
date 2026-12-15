@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import FormError from "../ui/form_error.jsx";
+import FormError from "../ui/campos/form_error.jsx";
 
 const URL_SCRIPT = "https://accounts.google.com/gsi/client";
 let cargaScript = null;

@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
-import Modal from "../../../controls/ui/modal.jsx";
-import InputField from "../../../controls/ui/input_field.jsx";
-import ImageUploadField from "../../../controls/ui/image_upload_field.jsx";
-import FormError from "../../../controls/ui/form_error.jsx";
+import Modal from "../../../controls/ui/ventanas/modal.jsx";
+import InputField from "../../../controls/ui/campos/input_field.jsx";
+import ImageUploadField from "../../../controls/ui/campos/image_upload_field.jsx";
+import FormError from "../../../controls/ui/campos/form_error.jsx";
 import { mensajeDeError } from "../../../hooks/use_banners.js";
 
 const VACIO = { titulo: "", imagen_url: "", imagen_celular_url: "", enlace: "", vigente_desde: "", vigente_hasta: "", orden: 0, activo: true };

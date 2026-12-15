@@ -22,7 +22,7 @@
   reintentar, vacío) y pensado para el celular.
 - **Pieza nueva:** una lista del panel (alta, edición, baja) se genera con
   `node scripts/nuevo.mjs entidad <rubro> <nombre> --crear` (`docs/specs/core/generador.md`) y después se ajusta.
-- **Aspecto:** `estilo` y `themeConfig` en `frontend/src/proyecto/config/theme_config.js` (`docs/specs/core/estilos.md`).
+- **Aspecto:** `estilo`, `estructura` (navbar, footer, ingreso), `usarMarca` y `themeConfig` en `frontend/src/proyecto/config/theme_config.js` (`docs/specs/core/estilos.md`).
 - **Servidor:** capas `rutas → controllers → services` (`docs/specs/core/servidor.md`): rutas con `requirePermiso`
   y `validar` (Zod); controllers con `datos`/`hecho`, sin try/catch; services con `ErrorApp` y las consultas de
   `services/common/consultas.js`. SQL siempre con `replacements`. Plata y stock dentro de transacciones.

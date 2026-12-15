@@ -7,7 +7,7 @@ description: Crea o modifica componentes y pantallas React (tienda o panel) usan
 
 Leer CLAUDE.md y la ficha del kit: docs/specs/core/componentes.md. **Si la pieza está en el kit, se usa esa.**
 
-- Kit: frontend/src/core/controls/ui/ (ActionButton, Formulario, FilaLista, Pestanas, SelectorOpciones,
+- Kit: frontend/src/core/controls/ui/ (en botones/, campos/, ventanas/, listas/, avisos/ y pantalla/: ActionButton, Formulario, FilaLista, Pestanas, SelectorOpciones,
   ConfirmarConMotivo, Pasos, Etiqueta, Precio, SearchField, campos, Modal, Pagination, SegunConsulta…),
   utils/ (formatearPrecio, linkWhatsapp, formatearFechaHora, mostrarErrores) y hooks/ (useFiltrosUrl).
 - Lo que sirve a dos o más proyectos va al kit; lo de un solo negocio, al rubro (frontend/src/modules/<rubro>/).

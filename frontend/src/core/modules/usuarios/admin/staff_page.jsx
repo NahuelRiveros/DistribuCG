@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import StaffFormModal from "../../../controls/modales/staff_form_modal";
 import StaffPasswordModal from "../../../controls/modales/staff_password_modal";
-import DataGrid from "../../../controls/ui/data_grid";
+import DataGrid from "../../../controls/ui/listas/data_grid.jsx";
 import {
   obtenerStaff,
   crearStaff,

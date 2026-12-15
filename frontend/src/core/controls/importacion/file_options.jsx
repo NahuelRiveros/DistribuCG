@@ -1,6 +1,6 @@
-import InputField from "../ui/input_field.jsx";
-import SelectField from "../ui/select_field.jsx";
-import ActionButton from "../ui/action_button.jsx";
+import InputField from "../ui/campos/input_field.jsx";
+import SelectField from "../ui/campos/select_field.jsx";
+import ActionButton from "../ui/botones/action_button.jsx";
 export default function FileOptions({ config, file, onFile, options, onOption, preview, busy, onRead, onTemplate }) {
   return <section aria-label="Archivo de origen" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold">1. Archivo de origen</h2><ActionButton disabled={busy} onClick={onTemplate}>Descargar plantilla Excel</ActionButton></div>

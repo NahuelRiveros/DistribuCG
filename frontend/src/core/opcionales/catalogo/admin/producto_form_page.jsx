@@ -1,13 +1,13 @@
 import { Controller, useForm } from "react-hook-form";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import Formulario from "../../../controls/ui/formulario.jsx";
-import InputField from "../../../controls/ui/input_field.jsx";
-import SelectField from "../../../controls/ui/select_field.jsx";
-import TextareaField from "../../../controls/ui/textarea_field.jsx";
+import Formulario from "../../../controls/ui/campos/formulario.jsx";
+import InputField from "../../../controls/ui/campos/input_field.jsx";
+import SelectField from "../../../controls/ui/campos/select_field.jsx";
+import TextareaField from "../../../controls/ui/campos/textarea_field.jsx";
 import { useToast } from "../../../controls/toast/use_toast.js";
 import { BOTON_PRIMARIO } from "../../../controls/ui/estilos.js";
-import { Casilla, Encabezado, Pantalla, SegunConsulta, Tarjeta } from "../../../controls/ui/pantalla_panel.jsx";
+import { Casilla, Encabezado, Pantalla, SegunConsulta, Tarjeta } from "../../../controls/ui/pantalla/pantalla_panel.jsx";
 import { opcionesCategorias } from "../arbol.js";
 import { useCategoriasPanel, useGuardarProducto, useProductoPanel } from "../hooks.js";
 import FotosField from "./fotos_field.jsx";

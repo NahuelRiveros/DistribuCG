@@ -6,12 +6,12 @@ import { getCategorias } from "../api/categoria_distribuidora_api.js";
 import { getProductos, VISTA_TIENDA } from "../api/producto_distribuidora_api.js";
 import { useAuth } from "../../../core/auth/auth_context.jsx";
 import { storefrontConfig as config } from "../storefront_config.js";
-import SearchField from "../../../core/controls/ui/search_field.jsx";
-import Pagination from "../../../core/controls/ui/pagination.jsx";
-import Modal from "../../../core/controls/ui/modal.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
-import ActionButton from "../../../core/controls/ui/action_button.jsx";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
+import SearchField from "../../../core/controls/ui/campos/search_field.jsx";
+import Pagination from "../../../core/controls/ui/listas/pagination.jsx";
+import Modal from "../../../core/controls/ui/ventanas/modal.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
+import ActionButton from "../../../core/controls/ui/botones/action_button.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
 import ProductoCard from "./producto_card.jsx";
 import CategoriasArbol from "./categorias_arbol.jsx";
 export default function ProductosDistribuidoraPage() {

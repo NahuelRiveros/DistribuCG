@@ -1,4 +1,4 @@
-import ActionButton from "../ui/action_button.jsx";
+import ActionButton from "../ui/botones/action_button.jsx";
 const labels = { create: "Crear", update: "Actualizar", unchanged: "Sin cambios", skip: "Omitir", error: "Con errores" };
 export default function ImportReview({ job, running, busy, skipErrors, onSkipErrors, onRun, onPause, onCancel, onBack, onReport }) {
   const done = job.estado === "completado", canceled = job.estado === "cancelado";

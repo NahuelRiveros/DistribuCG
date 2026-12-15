@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { FileSpreadsheet, RotateCcw, Upload } from "lucide-react";
-import AdminSpinner from "../../../core/controls/ui/admin_spinner.jsx";
-import ConfirmDialog from "../../../core/controls/ui/confirm_dialog.jsx";
-import ErrorBanner from "../../../core/controls/ui/error_banner.jsx";
+import AdminSpinner from "../../../core/controls/ui/avisos/admin_spinner.jsx";
+import ConfirmDialog from "../../../core/controls/ui/ventanas/confirm_dialog.jsx";
+import ErrorBanner from "../../../core/controls/ui/avisos/error_banner.jsx";
 import { downloadBlob } from "../../../core/controls/importacion/download.js";
 import { useToast } from "../../../core/controls/toast/use_toast.js";
 import { GRUPOS_PRECIOS_CLIENTE, listaPreciosClienteConfig as config } from "../config/lista_precios_cliente_config.js";

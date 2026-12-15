@@ -8,7 +8,7 @@ import {
   superExtenderSuscripcion,
   superFijarFechaSuscripcion,
 } from "../../../api/suscripcion_api.js";
-import InputField from "../../../controls/ui/input_field.jsx";
+import InputField from "../../../controls/ui/campos/input_field.jsx";
 
 const OPCIONES_DIAS = [
   { label: "30 días", dias: 30 },

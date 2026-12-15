@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ChevronRight, ReceiptText } from "lucide-react";
-import Pagination from "../../../controls/ui/pagination.jsx";
+import Pagination from "../../../controls/ui/listas/pagination.jsx";
 import { formatearPrecio } from "../../../utils/dinero.js";
 import { BOTON_PRIMARIO } from "../../../controls/ui/estilos.js";
-import { Cargando, ErrorReintentar } from "../../../controls/ui/estados_web.jsx";
+import { Cargando, ErrorReintentar } from "../../../controls/ui/avisos/estados_web.jsx";
 import { useFiltrosUrl } from "../../../hooks/use_filtros_url.js";
-import Etiqueta from "../../../controls/ui/etiqueta.jsx";
+import Etiqueta from "../../../controls/ui/pantalla/etiqueta.jsx";
 import { NOMBRE_ESTADO, TONO_ESTADO } from "../estados.js";
 import { useMisPedidos } from "../hooks.js";
 import { formatearFechaHora } from "../../../utils/formatear_fecha.js";

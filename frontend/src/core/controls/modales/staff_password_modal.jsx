@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
-import InputField from "../ui/input_field.jsx";
+import InputField from "../ui/campos/input_field.jsx";
 import { authConfig } from "../../config/auth_config.js";
 
 const valoresIniciales = {

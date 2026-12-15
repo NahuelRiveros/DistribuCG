@@ -1,5 +1,23 @@
 import { clienteActivo } from "./brand_config.js";
 
+// ═══ DISEÑO DE LA PÁGINA ══════════════════════════════════════════════════════════════════════════════════════════
+// Se cambia solo acá. Para verlos antes de elegir: /panel/kit (Vitrina del kit) en la app.
+
+// 1) Modelo: cambia todo junto (colores, tipografías, botones, campos, tarjetas, navbar, footer e ingreso).
+//    "minimalista" | "moderno" | "clasico" | "audaz" | null (el de siempre)
+export const estilo = null;
+
+// 2) Opcional: cambiar solo una pieza del modelo. null = las del modelo. Ejemplo: { footer: "simple" }
+//    navbar: "clasica" | "centrada" | "linea" | "oscura"
+//    footer: "completo" | "simple" | "claro"
+//    acceso (ingreso y registro): "tarjeta" | "partido"
+export const estructura = null;
+
+// 3) Marca: true = los colores (abajo, en `themes`) y las tipografías (brand_config.js) de DC Formosa encima del
+//    modelo; false = el modelo tal cual, con sus colores y tipografías.
+export const usarMarca = true;
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+
 // Colores dominantes del logo completo: azul #0E2B4D y rojo #F0101E.
 // Los nombres históricos de los tokens se conservan para todos sus consumidores.
 const themes = {

@@ -89,6 +89,29 @@
   --duration-base:   200ms;
   --duration-slow:   300ms;
   --duration-slower: 500ms;
+
+  /* ── Forma de los controles del kit (EST-15). Cada modelo de core/estilos.js las cambia; acá valen lo de
+     siempre, así un proyecto sin `estilo` se ve igual. Las usan controls/ui/estilos.js y las piezas del kit. */
+  --kt-boton-radio:       var(--radius-xl);
+  --kt-boton-peso:        700;
+  --kt-boton-mayusculas:  none;
+  --kt-boton-versalitas:  normal;
+  --kt-boton-espaciado:   normal;
+  --kt-boton-sombra:      0 0 #0000;
+  --kt-pestana-radio:     9999px;
+  --kt-campo-radio:       var(--radius-xl);
+  --kt-campo-borde:       1px;               /* grosor por lado: "0 0 1px 0" es solo la línea de abajo */
+  --kt-campo-borde-color: var(--color-neutral-300);
+  --kt-campo-fondo:       #ffffff;
+  --kt-tarjeta-radio:     var(--radius-2xl);
+  --kt-tarjeta-borde:     1px;
+  --kt-tarjeta-borde-color: var(--color-neutral-200);
+  --kt-tarjeta-sombra:    0 0 #0000;
+  /* Personalidad (EST-21): el botón al pasar el mouse y los títulos .kt-display. */
+  --kt-boton-sombra-hover: var(--kt-boton-sombra);
+  --kt-boton-mover:       0 0;               /* desplazamiento al pasar el mouse: "0 -1px" lo eleva */
+  --kt-titulo-espaciado:  normal;
+  --kt-titulo-mayusculas: none;
 }
 
 @theme {
@@ -251,6 +274,11 @@
 
 /* ── Moovs: fuentes (definidas en index.html via <link>, aquí solo asignamos) ── */
 .kt-display { font-family: var(--kt-font-display, 'Bricolage Grotesque', sans-serif); }
+/* El modelo le da a los títulos su espaciado y mayúsculas (EST-21). Va en la capa components para que una clase de
+   Tailwind escrita en el título (tracking-tight, uppercase) le gane. */
+@layer components {
+  .kt-display { letter-spacing: var(--kt-titulo-espaciado); text-transform: var(--kt-titulo-mayusculas); }
+}
 .kt-body    { font-family: var(--kt-font-body, 'Plus Jakarta Sans', sans-serif); }
 
 /* ── Animaciones home ─────────────────────────────────────────────────────── */
@@ -346,3 +374,15 @@
 }
 
 .kt-drift { animation: kt-drift 10s ease-in-out infinite; }
+
+/* Textura de grano para fondos de marca (acceso partido): da materia sin bajar el contraste del texto. */
+.kt-grano::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Quien pidió al sistema reducir el movimiento no ve las entradas animadas ni los desplazamientos. */
+@media (prefers-reduced-motion: reduce) {
+  .kt-a1, .kt-a2, .kt-a3, .kt-a4, .kt-line-grow, .kt-drift, .kt-item-in { animation: none; }
+  :root { --kt-boton-mover: 0 0 !important; }
+}
