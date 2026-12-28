@@ -10,6 +10,17 @@ se anota arriba de todo con una versión nueva:
 `core_traer` muestra lo que llega entre la versión del proyecto y la de CoreSistem, y repite al final lo que hay que
 hacer a mano.
 
+## 3.2.0 — 2026-12-15
+
+- **Cada navbar con su voz** (EST-25), en escritorio y en el menú del celular: `centrada` es editorial (mayúsculas
+  chicas y espaciadas, sin íconos; en el celular, links grandes con la letra de títulos), `linea` es liviana (íconos
+  finos), `oscura` es fuerte (letra de títulos en negrita, íconos gruesos; en el celular, mayúsculas y el activo con
+  el fondo de la marca). La `clasica` se ve como siempre. Todo en `apariencia/navbar/navbar_style.js` (`TONOS_BARRA`
+  y `MOVIL`).
+- Lo mismo en el footer y el acceso (EST-26): footer `simple` solo texto (títulos con la letra de títulos, links sin
+  íconos), footer `claro` editorial (títulos grandes, íconos finos); acceso `partido` con los diferenciales del negocio
+  y sus íconos junto a la marca. El footer `completo` y el acceso `tarjeta` se ven como siempre.
+
 ## 3.1.1 — 2026-12-15
 
 - Pruebas de la vitrina (`kit.spec.js`): el campo "Nombre" se busca como campo de texto, no por etiqueta. En un

@@ -1,12 +1,14 @@
-import { ContactosFooter, DerechosFooter, FooterColumn, FooterLink, LinksAyuda, MarcaFooter } from "../piezas/footer_links.jsx";
+import { ContactosFooter, DerechosFooter, FooterColumn, FooterLink, LinksAyuda, MarcaFooter, VozFooter } from "../piezas/footer_links.jsx";
 
 /**
  * Simple: una franja con la marca, los links para comprar, la ayuda (con los links que pide la ley) y los contactos.
- * Sin llamado a comprar ni "por qué elegirnos": para tiendas que prefieren un pie liviano.
+ * Sin llamado a comprar ni "por qué elegirnos": para tiendas que prefieren un pie liviano. Su voz es solo texto: títulos con
+ * la letra de títulos y links sin íconos (los contactos sí, porque el ícono dice qué es cada dato).
  */
 export default function FooterSimple({ datos }) {
   const { legal, contactos, comercioActivo, tienda, marca } = datos;
   return (
+    <VozFooter value="simple">
     <footer className="kt-body relative bg-(--kt-night) text-white">
       <div className="h-0.75 bg-(--kt-turquoise)" />
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 md:grid-cols-[1.2fr_1fr_1fr]">
@@ -31,5 +33,6 @@ export default function FooterSimple({ datos }) {
       </div>
       <DerechosFooter legal={legal} />
     </footer>
+    </VozFooter>
   );
 }

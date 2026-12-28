@@ -347,34 +347,92 @@ export const UI_NAVBAR = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TONOS DE LA BARRA — cómo se ven los links de escritorio en cada variante del navbar. NavbarDesktop recibe uno;
-// el resto de UI_NAVBAR (menú del celular, cuenta, paneles) es igual en todas.
+// TONOS DE LA BARRA — la "voz" de cada variante del navbar en escritorio: cómo se ven los links (tipografía,
+// mayúsculas, peso), sus íconos (si se muestran, grosor y tamaño) y los desplegables. NavbarDesktop recibe uno.
+// El menú del celular tiene su voz en MOVIL (abajo). Spec: docs/specs/cambios/2026-12-navbar-voces.md.
 // ─────────────────────────────────────────────────────────────────────────────
 const TRIGGER_BASE = `inline-flex shrink-0 items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 ${C.foco_ring} focus-visible:ring-offset-2`;
 const SIN_BARRA = "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden";
+// Subrayado que crece desde la izquierda al pasar el mouse; el del link activo queda fijo.
+const SUBRAYADO = "relative after:absolute after:inset-x-1 after:bottom-2 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out motion-reduce:after:transition-none";
+const SUBRAYADO_ACTIVO = "after:scale-x-100";
+const SUBRAYADO_INACTIVO = "after:scale-x-0 hover:after:scale-x-100";
 
 export const TONOS_BARRA = {
+  // Clásica: pastillas sobre una cápsula gris, letra de texto e íconos medianos (la de siempre).
   pastillas: {
     contenedor: UI_NAVBAR.desktop_contenedor, link: UI_NAVBAR.desktop_link, activo: UI_NAVBAR.desktop_link_activo, inactivo: UI_NAVBAR.desktop_link_inactivo,
     trigger: UI_NAVBAR.dropdown_trigger, trigger_abierto: UI_NAVBAR.dropdown_trigger_abierto, trigger_cerrado: UI_NAVBAR.dropdown_trigger_cerrado,
+    icono: { ver: true, trazo: 1.8, tamano: 18 },
   },
+  // Línea: texto liviano con íconos finos y subrayado animado.
   linea: {
     contenedor: `mx-auto hidden min-w-0 items-center gap-5 overflow-x-auto lg:flex ${SIN_BARRA}`,
-    // Subrayado que crece desde la izquierda al pasar el mouse; el del link activo queda fijo.
-    link: "relative inline-flex min-h-11 shrink-0 items-center gap-2 px-1 text-[13px] font-semibold transition-colors after:absolute after:inset-x-1 after:bottom-2 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-300 after:ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500) motion-reduce:after:transition-none",
-    activo: "text-(--kt-ink) after:scale-x-100",
-    inactivo: "text-(--kt-ink-soft) after:scale-x-0 hover:text-(--kt-ink) hover:after:scale-x-100",
-    trigger: TRIGGER_BASE,
+    link: `${SUBRAYADO} kt-body inline-flex min-h-11 shrink-0 items-center gap-2 px-1 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500)`,
+    activo: `text-(--kt-ink) ${SUBRAYADO_ACTIVO}`,
+    inactivo: `text-(--kt-ink-soft) hover:text-(--kt-ink) ${SUBRAYADO_INACTIVO}`,
+    trigger: `${TRIGGER_BASE} kt-body font-medium`,
     trigger_abierto: "text-(--kt-ink) underline underline-offset-8",
     trigger_cerrado: "text-(--kt-ink-soft) hover:text-(--kt-ink)",
+    icono: { ver: true, trazo: 1.4, tamano: 16 },
   },
+  // Editorial (navbar centrada): como una revista, solo texto en MAYÚSCULAS chicas y espaciadas, sin íconos.
+  editorial: {
+    contenedor: `mx-auto hidden min-w-0 items-center gap-7 overflow-x-auto lg:flex ${SIN_BARRA}`,
+    link: `${SUBRAYADO} kt-body inline-flex min-h-11 shrink-0 items-center px-0.5 text-[11.5px] font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500)`,
+    activo: `text-(--kt-ink) ${SUBRAYADO_ACTIVO}`,
+    inactivo: `text-(--kt-ink-soft) hover:text-(--kt-ink) ${SUBRAYADO_INACTIVO}`,
+    trigger: `${TRIGGER_BASE} kt-body text-[11.5px] uppercase tracking-[0.18em]`,
+    trigger_abierto: "text-(--kt-ink)",
+    trigger_cerrado: "text-(--kt-ink-soft) hover:text-(--kt-ink)",
+    icono: { ver: false },
+  },
+  // Oscura: letra de títulos en negrita, íconos gruesos y el activo en una pastilla blanca.
   oscura: {
     contenedor: `mx-auto hidden min-w-0 items-center gap-1 overflow-x-auto lg:flex ${SIN_BARRA}`,
-    link: UI_NAVBAR.desktop_link,
+    link: "kt-display inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors duration-200 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white",
     activo: "bg-white text-(--kt-night)",
     inactivo: "text-white/85 hover:bg-white/10 hover:text-white",
-    trigger: `${TRIGGER_BASE} rounded-full`,
+    trigger: `${TRIGGER_BASE} kt-display font-bold rounded-full`,
     trigger_abierto: "bg-white/15 text-white",
     trigger_cerrado: "text-white/85 hover:bg-white/10 hover:text-white",
+    icono: { ver: true, trazo: 2.4, tamano: 18 },
+  },
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// MENÚ DEL CELULAR — la voz de cada variante del navbar en el menú que se abre en el teléfono. Una entrada por
+// variante de core/estructuras.js (lo controla el test EST-25).
+// ─────────────────────────────────────────────────────────────────────────────
+export const MOVIL = {
+  // Clásica (la de siempre): tarjetas redondeadas sobre fondo suave.
+  clasica: {
+    panel: "!bg-(--kt-bg-soft)", lista: "space-y-2",
+    link: UI_NAVBAR.mobile_link, activo: UI_NAVBAR.mobile_link_activo, inactivo: UI_NAVBAR.mobile_link_inactivo,
+    icono: { ver: true, trazo: 1.8, tamano: 18 },
+  },
+  // Centrada: editorial, links grandes con la letra de títulos, separados por líneas finas y sin íconos.
+  centrada: {
+    panel: "!bg-(--kt-bg)", lista: "border-t border-(--kt-border)",
+    link: "kt-display flex min-h-16 items-center border-b border-(--kt-border) px-1 py-3 text-2xl font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500)",
+    activo: "text-(--kt-teal-700) underline decoration-1 underline-offset-8",
+    inactivo: "text-(--kt-ink) hover:text-(--kt-teal-700)",
+    icono: { ver: false },
+  },
+  // Línea: lista blanca y liviana, íconos finos y una barra a la izquierda en el activo.
+  linea: {
+    panel: "!bg-(--kt-bg)", lista: "space-y-1",
+    link: "kt-body flex min-h-12 items-center gap-3 border-l-2 px-4 py-2.5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500)",
+    activo: "border-(--kt-ink) bg-(--kt-bg-soft) text-(--kt-ink)",
+    inactivo: "border-transparent text-(--kt-ink-soft) hover:text-(--kt-ink)",
+    icono: { ver: true, trazo: 1.4, tamano: 18 },
+  },
+  // Oscura: letra de títulos en mayúsculas, íconos gruesos y el activo con el fondo de la marca.
+  oscura: {
+    panel: "!bg-(--kt-bg-soft)", lista: "space-y-2",
+    link: "kt-display flex min-h-14 items-center gap-3 rounded-(--kt-boton-radio) px-4 py-3 text-base font-bold uppercase tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--kt-teal-500)",
+    activo: "bg-(--kt-night) text-white",
+    inactivo: "text-(--kt-ink) hover:bg-(--kt-night)/5",
+    icono: { ver: true, trazo: 2.4, tamano: 20 },
   },
 };

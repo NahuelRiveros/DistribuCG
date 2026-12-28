@@ -32,7 +32,7 @@ export default function NavbarDesktop({ config, tono = TONOS_BARRA.pastillas }) 
   return (
     <div className={tono.contenedor}>
       {config.links?.map((link) => (
-        <NavbarLink key={link.to} item={link} onNavigate={closeDropdown} base={tono.link} active={tono.activo} inactive={tono.inactivo} />
+        <NavbarLink key={link.to} item={link} onNavigate={closeDropdown} base={tono.link} active={tono.activo} inactive={tono.inactivo} icono={tono.icono} />
       ))}
 
       {config.dropdowns?.map((dropdown) => (

@@ -5,13 +5,13 @@ import { clienteActivo } from "./brand_config.js";
 
 // 1) Modelo: cambia todo junto (colores, tipografías, botones, campos, tarjetas, navbar, footer e ingreso).
 //    "minimalista" | "moderno" | "clasico" | "audaz" | null (el de siempre)
-export const estilo = null;
+export const estilo = 'audaz';
 
 // 2) Opcional: cambiar solo una pieza del modelo. null = las del modelo. Ejemplo: { footer: "simple" }
 //    navbar: "clasica" | "centrada" | "linea" | "oscura"
 //    footer: "completo" | "simple" | "claro"
 //    acceso (ingreso y registro): "tarjeta" | "partido"
-export const estructura = null;
+export const estructura = {navbar: "linea", footer: "claro" , acceso: "partido" };
 
 // 3) Marca: true = los colores (abajo, en `themes`) y las tipografías (brand_config.js) de DC Formosa encima del
 //    modelo; false = el modelo tal cual, con sus colores y tipografías.

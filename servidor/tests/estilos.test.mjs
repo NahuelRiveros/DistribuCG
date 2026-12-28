@@ -287,7 +287,7 @@ test("EST-23: las variantes pulidas usan su forma, y las por defecto se ven como
   const tonos = leer(path.join(APARIENCIA, "navbar/navbar_style.js"));
   assert.match(tonos, /hover:after:scale-x-100/, "línea: subrayado animado");
   assert.match(tonos, /motion-reduce:after:transition-none/);
-  assert.match(leer(path.join(APARIENCIA, "navbar/variantes/navbar_centrada.jsx")), /TONOS_BARRA\.linea/, "centrada: links de texto");
+  assert.match(leer(path.join(APARIENCIA, "navbar/variantes/navbar_centrada.jsx")), /TONOS_BARRA\.editorial/, "centrada: links de texto, como una revista");
   assert.match(leer(path.join(APARIENCIA, "footer/variantes/footer_claro.jsx")), /tienda\.catalogo/, "claro: link al catálogo");
   assert.match(leer(path.join(APARIENCIA, "acceso/variantes/acceso_partido.jsx")), /kt-grano/);
   // La tarjeta de acceso toma la forma del modelo; sin modelo, 1rem × 1,5 = las esquinas de siempre (rounded-3xl).
@@ -308,4 +308,46 @@ test("EST-24: el diseño se elige en un solo bloque de theme_config.js, y usarMa
   assert.match(aplicar, /marca \? tema\.themeConfig/);
   assert.equal(aplicar.match(/if \(marca && brandConfig\.fuentes/g)?.length, 2, "las tipografías de la marca, también");
   assert.match(leer(path.join(raiz, "plantilla_proyecto/frontend/src/proyecto/config/theme_config.js")), /export const usarMarca = true;/);
+});
+
+test("EST-25: cada variante del navbar tiene su voz en escritorio y en el celular: letra, íconos y diseño", async () => {
+  const estilos = leer(path.join(APARIENCIA, "navbar/navbar_style.js"));
+  // El archivo de estilos solo arma textos de clases: se puede importar en node.
+  const { TONOS_BARRA, MOVIL } = await import(new URL(`file:///${path.join(APARIENCIA, "navbar/navbar_style.js").replaceAll("\\", "/")}`));
+  assert.deepEqual(Object.keys(MOVIL).sort(), Object.keys(ESTRUCTURAS.navbar.variantes).sort(), "un menú de celular por variante");
+  const usa = { clasica: "pastillas", centrada: "editorial", linea: "linea", oscura: "oscura" };
+  for (const [variante, tono] of Object.entries(usa)) {
+    const archivo = leer(path.join(APARIENCIA, `navbar/variantes/navbar_${variante}.jsx`));
+    if (tono !== "pastillas") assert.match(archivo, new RegExp(`TONOS_BARRA\\.${tono}\\b`), variante);
+    for (const voz of [TONOS_BARRA[tono], MOVIL[variante]]) {
+      assert.ok(voz.icono && typeof voz.icono.ver === "boolean", `${variante}: dice si muestra íconos`);
+      if (voz.icono.ver) assert.ok(voz.icono.trazo > 0 && voz.icono.tamano >= 16, `${variante}: grosor y tamaño del ícono`);
+      for (const clave of ["link", "activo", "inactivo"]) assert.ok(voz[clave], `${variante}: ${clave}`);
+    }
+  }
+  // Las voces se distinguen: cada variante cambia la letra o los íconos, no solo el color.
+  const firmas = Object.values(MOVIL).map((v) => JSON.stringify([v.icono, /kt-display/.test(v.link), /uppercase/.test(v.link)]));
+  assert.equal(new Set(firmas).size, firmas.length);
+  // La clásica (la de DistribuCG) se ve como siempre.
+  assert.deepEqual(TONOS_BARRA.pastillas.icono, { ver: true, trazo: 1.8, tamano: 18 });
+  assert.match(estilos, /clasica: \{\s*panel: "!bg-\(--kt-bg-soft\)", lista: "space-y-2",\s*link: UI_NAVBAR\.mobile_link/);
+  // El menú del celular recibe la voz de la variante elegida, y los links la usan.
+  assert.match(leer(path.join(APARIENCIA, "navbar/navbar.jsx")), /voz=\{MOVIL\[clave\] \?\? MOVIL\.clasica\}/);
+  assert.match(leer(path.join(APARIENCIA, "navbar/piezas/navbar_link.jsx")), /strokeWidth=\{icono\.trazo\}/);
+});
+
+test("EST-26: cada footer tiene su voz (títulos, links e íconos) y el acceso partido muestra los diferenciales con íconos", async () => {
+  const { VOCES_FOOTER } = await import(new URL(`file:///${path.join(APARIENCIA, "footer/footer_voces.js").replaceAll("\\", "/")}`));
+  assert.deepEqual(Object.keys(VOCES_FOOTER).sort(), Object.keys(ESTRUCTURAS.footer.variantes).sort(), "una voz por variante");
+  for (const [variante, voz] of Object.entries(VOCES_FOOTER)) {
+    assert.ok(voz.titulo && voz.link && typeof voz.icono?.ver === "boolean", variante);
+    if (variante !== "completo") assert.match(leer(path.join(APARIENCIA, `footer/variantes/footer_${variante}.jsx`)), new RegExp(`<VozFooter value="${variante}">`), variante);
+  }
+  const firmas = Object.values(VOCES_FOOTER).map((v) => JSON.stringify([v.titulo, v.icono]));
+  assert.equal(new Set(firmas).size, firmas.length, "las voces se distinguen");
+  // El completo (el de siempre) sigue igual: títulos en mayúsculas chicas e íconos de 15 px.
+  assert.deepEqual(VOCES_FOOTER.completo, { titulo: "text-[11px] font-bold uppercase tracking-[0.15em]", link: "text-sm", icono: { ver: true, trazo: 2, tamano: 15 } });
+  // Acceso: el selector pasa los diferenciales (las variantes no leen la configuración, EST-09) y partido los dibuja.
+  assert.match(leer(path.join(APARIENCIA, "acceso/acceso_layout.jsx")), /footer_config\.diferenciales/);
+  assert.match(leer(path.join(APARIENCIA, "acceso/variantes/acceso_partido.jsx")), /marca\.diferenciales\.map/);
 });

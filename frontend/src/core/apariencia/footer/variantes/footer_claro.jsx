@@ -1,15 +1,17 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { ContactosFooter, DerechosFooter, FooterColumn, FooterLink, LinksAyuda, MarcaFooter, TonoFooter } from "../piezas/footer_links.jsx";
+import { ContactosFooter, DerechosFooter, FooterColumn, FooterLink, LinksAyuda, MarcaFooter, TonoFooter, VozFooter } from "../piezas/footer_links.jsx";
 
 /**
  * Claro (editorial): fondo claro y texto oscuro. Arriba, el llamado a comprar como un titular grande con un link
- * subrayado al catálogo; debajo, marca, comprar, ayuda y contactos separados por líneas finas.
+ * subrayado al catálogo; debajo, marca, comprar, ayuda y contactos separados por líneas finas. Su voz: títulos de
+ * columna grandes con la letra de títulos e íconos finos.
  */
 export default function FooterClaro({ datos }) {
   const { legal, contactos, comercioActivo, tienda, llamado, marca } = datos;
   return (
     <TonoFooter value="claro">
+      <VozFooter value="claro">
       <footer className="kt-body relative border-t border-(--kt-border) bg-(--kt-bg-soft) text-(--kt-ink)">
         {comercioActivo && (
           <div className="mx-auto flex max-w-7xl flex-col gap-6 border-b border-(--kt-border) px-6 pb-10 pt-14 md:flex-row md:items-end md:justify-between">
@@ -42,6 +44,7 @@ export default function FooterClaro({ datos }) {
         </div>
         <DerechosFooter legal={legal} />
       </footer>
+      </VozFooter>
     </TonoFooter>
   );
 }

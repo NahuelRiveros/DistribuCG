@@ -5,7 +5,7 @@ import { TONOS_BARRA } from "../navbar_style.js";
 
 /**
  * Centrada (editorial): en escritorio, el logo al centro con la cuenta a la derecha y, en una segunda fila entre dos
- * líneas finas, el menú como links de texto. En el celular se ve igual que la clásica (logo a la izquierda y menú en
+ * líneas finas, el menú como en una revista: solo texto en mayúsculas chicas y espaciadas, sin íconos. En el celular se ve igual que la clásica (logo a la izquierda y menú en
  * el botón), porque centrar ahí le quita lugar al botón.
  */
 export default function NavbarCentrada({ nav }) {
@@ -18,7 +18,7 @@ export default function NavbarCentrada({ nav }) {
           <div className="flex justify-end"><NavbarAcciones nav={nav} /></div>
         </div>
         <div className="hidden justify-center border-t border-(--kt-border) lg:flex">
-          <NavbarDesktop config={nav.config} tono={TONOS_BARRA.linea} />
+          <NavbarDesktop config={nav.config} tono={TONOS_BARRA.editorial} />
         </div>
       </nav>
     </header>
