@@ -26,9 +26,11 @@ De arriba hacia abajo:
 - **Cierre** azul con el catálogo y el WhatsApp, solo si está cargado.
 
 La tarjeta de producto del kit (`core/controls/catalog/product_card.jsx`, la que usan la home y el catálogo) toma
-el mismo aire: la foto en un marco interno con la presentación y la oferta encima como etiquetas, la marca en rojo y
-el precio más grande. Su forma sale de `TARJETA_FORMA`, así cada estilo la dibuja a su manera. Es un cambio del core:
-llega a CoreSistem con `core_subir`.
+la forma de la vitrina con cualquier estilo: esquinas grandes, borde fino y sombra suave al pasar; la foto en un
+marco interno con la oferta y el "Sin stock" encima; marca, nombre, presentación y stock; y abajo el precio (en rojo
+si está en oferta) con un botón redondo para agregar, o una flecha cuando hay que elegir la presentación. El botón
+lleva su nombre en `aria-label` ("Agregar", "Agregando…", "Sin stock"). Es un cambio del core: llega a CoreSistem
+con `core_subir`.
 
 Los datos, las consultas, los estados de carga, error y vacío, y los nombres que usan las pruebas no cambian.
 
