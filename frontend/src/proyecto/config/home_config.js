@@ -6,7 +6,7 @@
  */
 
 import { Package, Truck, Clock, ShieldCheck } from "lucide-react";
-import { clienteActivo } from "./brand_config.js";
+import { brandConfig, clienteActivo } from "./brand_config.js";
 
 const clientes = {
   gc: {
@@ -17,12 +17,12 @@ const clientes = {
       heroSubtitulo: "Explorá nuestros productos, encontrá ofertas y armá tu pedido mayorista o minorista en un solo lugar.",
       heroCta: "Ver catálogo",
     },
-    // Chips debajo de la portada.
+    // Diferenciales: recuadros de la portada, con su ícono y su texto.
     valor: [
-      { icon: Package, label: "Catálogo completo" },
-      { icon: Truck, label: "Entrega puntual" },
-      { icon: Clock, label: "Stock al día" },
-      { icon: ShieldCheck, label: "Pedidos sin sorpresas" },
+      { icon: Package, label: "Catálogo completo", texto: "Todas las familias de productos, con sus presentaciones." },
+      { icon: Truck, label: "Entrega puntual", texto: "Coordinamos con vos la entrega de tu pedido." },
+      { icon: Clock, label: "Stock al día", texto: "En el catálogo ves lo que tenemos a la venta." },
+      { icon: ShieldCheck, label: "Pedidos sin sorpresas", texto: "Confirmamos tu nota de pedido antes de prepararla." },
     ],
     // Pie de página { id, icono, label, valor, href }. Los que están entre corchetes no se muestran.
     contactos: [
@@ -69,6 +69,16 @@ export const HOME_TIENDA = {
   familiasTitulo: "Comprá por categoría",
   productosEtiqueta: "Seguí explorando",
   productosTitulo: "Productos para tu pedido",
+  // Portada en mosaico: recuadro del camión de reparto.
+  caminoEtiqueta: "Entrega puntual",
+  caminoTitulo: "Tu pedido, en camino.",
+  valorEtiqueta: `Por qué ${brandConfig.nombre}`,
+  // Góndola: título de las familias y palabras que corren al revés debajo de ellas.
+  gondolaTitulo: "Recorré la góndola.",
+  palabras: ["Mayorista", "Minorista", "Presentaciones", "Ofertas", "Entrega puntual", "Stock al día", "Un solo pedido"],
+  // Frase grande que se pinta al bajar.
+  relato: "Buscás por producto, marca o código. Elegís la presentación. Armás tu pedido y te lo confirmamos. Todo en un solo lugar, mayorista o minorista.",
+  cierreTitulo: "Armá tu pedido hoy.",
   familiasDestacadas: contenido.familiasDestacadas ?? [],
   cantidadFamilias: 3,
   productosPorFamilia: 8,

@@ -1,20 +1,38 @@
+/* Inicio "góndola" (spec cambios/2026-12-home-movimiento.md).
+   Cada elemento tiene en su clase el aspecto final: las animaciones solo dan el punto de partida, así que sin
+   soporte de animation-timeline (Safari, Firefox) o con el movimiento reducido la página se ve completa y quieta. */
 .dc-home { overflow: clip; }
-.dc-home-hero { background-image: radial-gradient(ellipse at 20% 85%, rgb(49 95 143 / 25%), transparent 42%), linear-gradient(120deg, #081c33 0%, #0e2b4d 60%, #102e50 100%); }
-.dc-hero-orbit { position: absolute; pointer-events: none; border: 1px solid rgb(255 255 255 / 7%); border-radius: 9999px; }
-.dc-hero-orbit-one { width: 34rem; height: 34rem; right: -13rem; top: -19rem; box-shadow: 0 0 0 3rem rgb(255 255 255 / 2%), 0 0 0 6rem rgb(255 255 255 / 1%); }
-.dc-hero-orbit-two { width: 18rem; height: 18rem; left: -14rem; bottom: -12rem; border-color: rgb(240 16 30 / 16%); box-shadow: 0 0 0 2rem rgb(240 16 30 / 4%); }
-.dc-hero-highlight { color: var(--kt-accent-on-dark); }
-.dc-hero-copy { animation: dc-home-rise .65s cubic-bezier(.2,.7,.2,1) both; }
-.dc-hero-feature { animation: dc-home-rise .7s .1s cubic-bezier(.2,.7,.2,1) both; }
-.dc-feature-product-raised { transform: translateY(-.5rem); }
-.dc-feature-mark { box-shadow: 0 0 0 6px rgb(243 246 250 / 65%); }
-.dc-hero-baseline { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid rgb(255 255 255 / 10%); padding: .8rem max(1rem, calc((100vw - 80rem) / 2)); color: rgb(255 255 255 / 44%); font-size: 9px; font-weight: 800; letter-spacing: .17em; }
 .dc-section-kicker { color: var(--kt-accent-comercial); font-size: 10px; font-weight: 800; letter-spacing: .2em; line-height: 1.4; text-transform: uppercase; }
-.dc-family-card { animation: dc-home-rise .5s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--dc-delay, 0ms); }
-.dc-family-glow { position: absolute; right: -2rem; top: -2rem; width: 6rem; height: 6rem; border-radius: 9999px; background: var(--kt-bg-soft); transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-.dc-family-card:hover .dc-family-glow { transform: scale(1.5); }
-.dc-product-reveal { animation: dc-home-rise .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--dc-delay, 0ms); }
-@keyframes dc-home-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (max-width: 639px) { .dc-hero-baseline { justify-content: center; text-align: center; } .dc-hero-baseline span:last-child { display: none; } }
-@media (prefers-reduced-motion: reduce) { .dc-hero-copy, .dc-hero-feature, .dc-family-card, .dc-product-reveal { animation: none; } .dc-family-glow, .dc-feature-product, .dc-feature-mark { transition: none; } }
 .dc-offers-section { background-image: linear-gradient(115deg, #fff 0%, var(--kt-accent-comercial-soft) 50%, #fff 100%); }
+.dc-hero-tile { background-image: radial-gradient(circle at 100% 0%, rgb(240 16 30 / 35%), transparent 40%), radial-gradient(circle at 0% 100%, rgb(102 143 184 / 35%), transparent 45%); }
+.dc-cierre { background-image: radial-gradient(circle at 90% 50%, rgb(240 16 30 / 40%), transparent 45%); }
+/* La góndola es la línea de tiempo de sus dos filas: ellas viven dentro de contenedores con scroll propio. */
+.dc-gondola { view-timeline-name: --dc-gondola; }
+/* Quieto, el camión queda en el centro del recuadro (w-24 = 6rem). */
+.dc-ruta > * { margin-left: calc(50% - 3rem); }
+
+@keyframes dc-entra { from { opacity: 0; transform: translateY(40px) scale(.97); } }
+@keyframes dc-aparece { from { opacity: 0; transform: translateY(50px); } }
+/* Carrusel del reparto: el camión entra por la izquierda, sale por la derecha y vuelve a entrar por la izquierda. */
+@keyframes dc-ruta { from { transform: translateX(calc(-50% - 3rem)); } to { transform: translateX(calc(50% + 3rem)); } }
+@keyframes dc-fila-entra { from { transform: translateX(35vw); } }
+@keyframes dc-fila-corre { from { transform: translateX(-30%); } to { transform: translateX(0); } }
+@keyframes dc-pinta { from { background-size: 0% 100%, 100% 100%; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dc-entra { animation: dc-entra .7s cubic-bezier(.2,.8,.2,1) both; }
+  .dc-ruta { animation: dc-ruta 5s linear infinite; }
+  @supports (animation-timeline: view()) {
+    .dc-aparece { animation: dc-aparece linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
+    /* Las familias entran desde la derecha y terminan en su lugar: después se deslizan con el dedo. */
+    .dc-fila-entra { animation: dc-fila-entra linear both; animation-timeline: --dc-gondola; animation-range: entry 0% cover 45%; }
+    .dc-fila-corre { animation: dc-fila-corre linear both; animation-timeline: --dc-gondola; }
+    .dc-pinta {
+      color: transparent;
+      background-image: linear-gradient(var(--kt-ink), var(--kt-ink)), linear-gradient(var(--kt-border), var(--kt-border));
+      background-repeat: no-repeat; background-size: 100% 100%, 100% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      animation: dc-pinta linear both; animation-timeline: view(); animation-range: cover 15% cover 55%;
+    }
+  }
+}

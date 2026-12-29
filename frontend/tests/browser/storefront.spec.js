@@ -1027,6 +1027,28 @@ test("home comercial: sin ofertas ni productos mantiene navegación y contacto",
   await noOverflow(page);
 });
 
+test("home góndola: diferenciales, ocho familias más 'Ver todo' y todo visible sin animaciones", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await mockApi(page);
+  const familias = ["Almacén", "Bebidas", "Limpieza", "Golosinas", "Mascotas", "Lácteos", "Perfumería", "Bazar", "Congelados"].map((nombre, i) => ({ id: i + 1, nombre, padre_id: null }));
+  await page.route("**/api/distribuidora/catalogos/categorias**", (route) => route.fulfill({ json: { ok: true, data: familias } }));
+  await page.goto("/");
+  const valor = page.getByRole("list", { name: /^Por qué / });
+  await expect(valor.getByText("Pedidos sin sorpresas")).toBeVisible();
+  await expect(valor.getByText("Confirmamos tu nota de pedido antes de prepararla.")).toBeVisible();
+  const gondola = page.getByRole("region", { name: "Comprá por categoría" });
+  await expect(gondola.getByRole("heading", { name: "Recorré la góndola." })).toBeVisible();
+  await expect(gondola.getByRole("link", { name: "Bazar", exact: true })).toHaveCount(1);
+  await expect(gondola.getByRole("link", { name: "Congelados", exact: true })).toHaveCount(0);
+  await expect(gondola.getByRole("link", { name: "Ver todo", exact: true })).toHaveAttribute("href", "/distribuidora/catalogo");
+  // Con el movimiento reducido nada queda a mitad de una animación y la frase se lee entera.
+  await expect(gondola.getByRole("link", { name: "Almacén", exact: true })).toHaveCSS("opacity", "1");
+  await expect(page.getByText("Elegís la presentación.", { exact: false })).toHaveCSS("color", /^rgb\(/);
+  // El WhatsApp sin completar en home_config.js no se ofrece en el cierre.
+  await expect(page.getByRole("region", { name: "Armá tu pedido hoy." }).getByRole("link", { name: /WhatsApp/ })).toHaveCount(0);
+  await noOverflow(page);
+});
+
 test("home comercial: permite reintentar si falla el catálogo", async ({ page }) => {
   await mockApi(page);
   let fallar = true;
